@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>JA, GENAU! — 38 фраз согласия на немецком | Stellas</title>
+<meta name="description" content="Как сказать «да» по-немецки: 38 фраз согласия от Genau! до Dagegen kann ich nichts einwenden. Разбор по группам, тренажёр и платформа Stellas A0–C1.">
+<meta name="theme-color" content="#0B0510">
+<meta property="og:title" content="JA, GENAU! — 38 фраз согласия на немецком">
+<meta property="og:description" content="Хватит кивать и говорить Ja-ja. 38 фраз согласия с разбором и тренажёром.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ═══════════ TOKENS (палитра снята с референса) ═══════════ */
+:root{
+  --purple:#8420BE;  --purple-l:#A93AE6;  --purple-d:#4E0F76;
+  --pink:#F952A2;    --pink-l:#FF7BBB;    --pink-d:#C42B78;
+  --gold:#FFC771;    --gold-d:#E8A33F;    --gold-ink:#3A2600;
+  --ink:#0B0510;     --ink-2:#150A1E;     --ink-3:#1E1029;
+  --white:#fff;      --muted:rgba(255,255,255,.62);
+
+  --fs-hero:clamp(2.5rem,13vw,7rem);
+  --fs-h2:clamp(1.75rem,7.4vw,3.6rem);
+  --fs-body:clamp(.95rem,3.9vw,1.06rem);
+
+  --pad:clamp(1.1rem,5vw,2.5rem);
+  --maxw:1200px;
+  --r:20px;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --ease-b:cubic-bezier(.34,1.56,.64,1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:76px;overflow-x:hidden}
+body{
+  font-family:'Inter',-apple-system,'SF Pro Display','Segoe UI',sans-serif;
+  font-size:var(--fs-body);line-height:1.55;color:var(--white);
+  background:var(--ink);overflow-x:hidden;-webkit-font-smoothing:antialiased
+}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+::selection{background:var(--pink);color:#fff}
+
+/* ═══════════ ATOMS ═══════════ */
+.wrap{width:100%;max-width:var(--maxw);margin-inline:auto;padding-inline:var(--pad)}
+/* overflow-x:clip, а не hidden — не создаёт контейнер прокрутки, но обрезает свечения */
+section{position:relative;padding-block:clamp(3.2rem,12vw,7rem);isolation:isolate;overflow-x:clip}
+
+.disp{font-family:'Oswald',Impact,sans-serif;font-weight:700;text-transform:uppercase;line-height:.92;letter-spacing:.01em}
+h2.st{font-size:var(--fs-h2);text-align:center;margin-bottom:.5em}
+h2.st .pink{color:var(--pink)}
+h2.st .gold{color:var(--gold)}
+
+.eyebrow{font-family:'Oswald',sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:.3em;font-size:clamp(.63rem,2.7vw,.78rem);color:var(--pink);text-align:center}
+
+/* жёлтая пилюля как в референсе */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.5em;
+  font-family:'Oswald',sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.2em;
+  font-size:clamp(.74rem,3.2vw,.86rem);padding:1.15em 2.1em;border-radius:14px;
+  background:linear-gradient(180deg,var(--gold) 0%,var(--gold-d) 100%);color:var(--gold-ink);
+  text-decoration:none;white-space:nowrap;position:relative;
+  box-shadow:0 0 0 0 rgba(255,199,113,.55),0 14px 40px -12px rgba(255,199,113,.7);
+  transition:transform .35s var(--ease-b),box-shadow .4s var(--ease),filter .3s
+}
+.btn:hover,.btn:focus-visible{transform:translateY(-4px);box-shadow:0 0 0 6px rgba(255,199,113,.14),0 22px 54px -14px rgba(255,199,113,.85);filter:brightness(1.06)}
+.btn:active{transform:translateY(0) scale(.985)}
+.btn--ghost{background:transparent;color:var(--gold);border:1.5px solid rgba(255,199,113,.7);box-shadow:none;padding:.9em 1.5em;letter-spacing:.16em;font-size:.72rem}
+.btn--ghost:hover{background:rgba(255,199,113,.12);box-shadow:none;transform:translateY(-3px)}
+.btn--pink{background:linear-gradient(180deg,var(--pink-l),var(--pink-d));color:#fff;box-shadow:0 14px 40px -12px rgba(249,82,162,.8)}
+.btn-row{display:flex;flex-direction:column;align-items:center;gap:.9rem;margin-top:2rem}
+@media(min-width:640px){.btn-row{flex-direction:row;justify-content:center}}
+
+.ig{display:inline-flex;align-items:center;gap:.45em;background:rgba(255,255,255,.96);color:#111;border-radius:10px;padding:.5em 1em;font-family:'Oswald',sans-serif;font-weight:600;letter-spacing:.13em;font-size:.72rem;text-transform:uppercase;text-decoration:none}
+
+/* фоновые светящиеся пятна */
+.blob{position:absolute;z-index:-1;border-radius:50%;filter:blur(90px);pointer-events:none}
+
+/* ═══════════ PROGRESS + NAV ═══════════ */
+#prog{position:fixed;inset:0 auto auto 0;height:3px;width:0;background:linear-gradient(90deg,var(--pink),var(--gold));z-index:120;transition:width .08s linear}
+#nav{
+  position:fixed;inset:0 0 auto 0;z-index:110;display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  padding:.6rem var(--pad);transition:background .4s var(--ease),backdrop-filter .4s,box-shadow .4s
+}
+#nav.solid{background:rgba(11,5,16,.9);backdrop-filter:blur(16px);box-shadow:0 4px 30px rgba(0,0,0,.6)}
+.brand{font-family:'Oswald',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.22em;font-size:.88rem;text-decoration:none;display:flex;align-items:center;gap:.5rem}
+.brand i{width:10px;height:10px;border-radius:3px;background:linear-gradient(135deg,var(--pink),var(--purple));display:block}
+#nav .btn{padding:.65em 1.05em;font-size:.66rem;letter-spacing:.08em;border-radius:10px;box-shadow:none;white-space:nowrap}
+.wide{display:none}
+@media(min-width:430px){.wide{display:inline}}
+
+/* ═══════════ HERO ═══════════ */
+#hero{
+  min-height:100svh;display:grid;place-items:center;text-align:center;overflow:hidden;
+  padding-block:clamp(5.5rem,18vw,8rem) clamp(3rem,10vw,5rem);
+  background:
+    radial-gradient(90% 70% at 50% 8%,rgba(249,82,162,.55) 0%,transparent 60%),
+    radial-gradient(120% 90% at 50% 100%,rgba(132,32,190,.75) 0%,transparent 65%),
+    linear-gradient(180deg,#1A0A24 0%,#0B0510 100%);
+}
+.hero-facts{display:flex;justify-content:center;gap:clamp(1.6rem,8vw,4rem);margin-bottom:clamp(1.6rem,6vw,2.6rem);flex-wrap:wrap}
+.hero-facts div{text-align:center}
+.hero-facts small{display:block;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:.35em;font-family:'Oswald',sans-serif}
+.hero-facts b{font-family:'Oswald',sans-serif;font-weight:700;text-transform:uppercase;font-size:clamp(.95rem,4vw,1.25rem);letter-spacing:.05em}
+#hero h1{font-size:var(--fs-hero);margin:0 0 .18em}
+#hero h1 .ln{display:block;overflow:hidden}
+#hero h1 .ln>span{display:block;translate:0 105%;transition:translate .9s var(--ease)}
+#hero.go h1 .ln>span{translate:0 0}
+#hero h1 .ln:nth-child(2)>span{transition-delay:.09s}
+.grad{background:linear-gradient(92deg,var(--white) 0%,var(--pink) 55%,var(--purple-l) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-sub{max-width:30ch;margin:0 auto;color:rgba(255,255,255,.82);font-size:clamp(.98rem,4.2vw,1.2rem)}
+.fade{opacity:0;translate:0 18px;transition:opacity .8s var(--ease),translate .8s var(--ease)}
+#hero.go .fade{opacity:1;translate:0 0}
+#hero .fade:nth-of-type(1){transition-delay:.34s}
+.hero-cta{transition-delay:.46s!important}
+.hero-ig{transition-delay:.58s!important;margin-top:1.5rem}
+.scroll-hint{position:absolute;bottom:1.2rem;left:50%;translate:-50% 0;font-family:'Oswald',sans-serif;font-size:.64rem;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:.5rem}
+.scroll-hint i{width:1px;height:26px;background:linear-gradient(var(--gold),transparent);display:block;animation:drop 1.9s var(--ease) infinite}
+@keyframes drop{0%{transform:scaleY(0);transform-origin:top}45%{transform:scaleY(1);transform-origin:top}46%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@media(max-height:780px){.scroll-hint{display:none}}
+
+/* ═══════════ MARQUEE ═══════════ */
+.mq{overflow:hidden;padding:.8rem 0;background:linear-gradient(90deg,var(--purple-d),var(--purple),var(--pink-d));position:relative;z-index:3}
+.mq-t{display:flex;width:max-content;animation:mq 32s linear infinite}
+.mq:hover .mq-t{animation-play-state:paused}
+.mq-t span{font-family:'Oswald',sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.16em;font-size:clamp(.78rem,3.4vw,1rem);padding-inline:1rem;white-space:nowrap;display:flex;align-items:center;gap:1rem}
+.mq-t span::after{content:'◆';color:var(--gold);font-size:.6em}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* ═══════════ REVEAL ═══════════ */
+.rv{opacity:0;translate:0 32px;transition:opacity .8s var(--ease),translate .8s var(--ease);transition-delay:var(--d,0ms)}
+.rv.in{opacity:1;translate:0 0}
+.rvs{opacity:0;scale:.92;transition:opacity .75s var(--ease),scale .75s var(--ease-b);transition-delay:var(--d,0ms)}
+.rvs.in{opacity:1;scale:1}
+
+/* ═══════════ «ЭТА СТАТЬЯ ДЛЯ ТЕБЯ, ЕСЛИ» ═══════════ */
+.personas{display:grid;gap:clamp(1.6rem,5vw,2rem);margin-top:2.4rem}
+@media(min-width:700px){.personas{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1040px){.personas{grid-template-columns:repeat(4,1fr);gap:1.6rem}}
+.persona{display:flex;flex-direction:column}
+.persona .emo{font-size:clamp(2.6rem,10vw,3.4rem);line-height:1;margin-bottom:.7rem}
+.persona h3{font-size:clamp(.94rem,3.9vw,1rem);font-weight:700;line-height:1.35;margin-bottom:.9rem}
+.persona .res{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.14em;font-size:.68rem;color:var(--pink);margin-bottom:.35rem}
+.persona p{font-size:.87rem;color:var(--muted);line-height:1.5;flex:1;margin-bottom:1.1rem}
+.persona .btn--ghost{align-self:flex-start}
+
+/* ═══════════ ZUSTIMMUNG WORD ═══════════ */
+.word-card{
+  border-radius:var(--r);padding:clamp(1.3rem,5vw,2.4rem);margin-top:2rem;
+  background:linear-gradient(150deg,rgba(132,32,190,.32),rgba(249,82,162,.14));
+  border:1px solid rgba(255,255,255,.14)
+}
+.word-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:.6rem 1rem;margin-bottom:1.3rem;padding-bottom:1.1rem;border-bottom:1px solid rgba(255,255,255,.14)}
+.word-head b{font-family:'Oswald',sans-serif;font-weight:700;font-size:clamp(1.6rem,7vw,2.6rem);text-transform:none;letter-spacing:0}
+.word-head span{color:var(--gold);font-size:.95rem}
+.coll{display:grid;gap:.7rem}
+@media(min-width:820px){.coll{grid-template-columns:1fr 1fr;gap:.7rem 1.6rem}}
+.coll li{list-style:none;position:relative;padding-left:1.4rem;font-size:.9rem;line-height:1.45}
+.coll li::before{content:'◆';position:absolute;left:0;top:.25em;font-size:.55em;color:var(--pink)}
+.coll .de{font-weight:600;color:var(--white)}
+.coll .ru{color:var(--muted)}
+
+/* ═══════════ ГРУППЫ ФРАЗ ═══════════ */
+.gnav{display:flex;gap:.5rem;overflow-x:auto;padding-bottom:1.2rem;scrollbar-width:none;margin-inline:calc(var(--pad) * -1);padding-inline:var(--pad)}
+.gnav::-webkit-scrollbar{display:none}
+.gnav button{
+  flex:0 0 auto;font-family:'Oswald',sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.1em;
+  font-size:.72rem;padding:.7em 1.15em;border-radius:10px;border:1.5px solid rgba(255,255,255,.2);
+  color:rgba(255,255,255,.75);transition:.3s var(--ease)
+}
+.gnav button[aria-selected="true"]{background:var(--gold);border-color:var(--gold);color:var(--gold-ink);transform:scale(1.04)}
+
+.group{display:none}
+.group.on{display:block;animation:gin .5s var(--ease)}
+@keyframes gin{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.group-head{display:flex;align-items:baseline;gap:.7rem;flex-wrap:wrap;margin-bottom:1.2rem}
+.group-head h3{font-family:'Oswald',sans-serif;font-weight:700;text-transform:uppercase;font-size:clamp(1.1rem,4.8vw,1.6rem)}
+.group-head em{font-style:normal;color:var(--gold);font-size:.9rem}
+.cards{display:grid;gap:.7rem}
+@media(min-width:700px){.cards{grid-template-columns:1fr 1fr}}
+@media(min-width:1060px){.cards{grid-template-columns:repeat(3,1fr)}}
+.pc{
+  position:relative;background:var(--ink-2);border:1px solid rgba(255,255,255,.12);
+  border-radius:16px;padding:1.05rem 2.9rem 1.05rem 1.1rem;
+  transition:border-color .3s,transform .35s var(--ease),background .3s
+}
+.pc:hover{border-color:var(--pink);transform:translateY(-4px);background:var(--ink-3)}
+.pc .de{font-family:'Oswald',sans-serif;font-weight:600;font-size:clamp(1rem,4.2vw,1.15rem);letter-spacing:.01em;margin-bottom:.28rem;color:var(--white)}
+.pc .ru{font-size:.85rem;color:var(--muted);line-height:1.4}
+.pc .lit{display:block;font-size:.74rem;color:rgba(255,199,113,.75);margin-top:.35rem}
+.pc .copy{
+  position:absolute;top:.75rem;right:.75rem;width:2rem;height:2rem;border-radius:8px;
+  display:grid;place-items:center;background:rgba(255,255,255,.08);color:rgba(255,255,255,.6);
+  font-size:.8rem;transition:.25s var(--ease)
+}
+.pc .copy:hover{background:var(--pink);color:#fff}
+.pc .copy.done{background:var(--gold);color:var(--gold-ink)}
+
+/* ═══════════ STATS ═══════════ */
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(1.6rem,6vw,2.6rem) 1rem;margin-top:2.6rem}
+@media(min-width:820px){.stats{grid-template-columns:repeat(3,1fr)}}
+.stat{text-align:center}
+.stat b{
+  display:block;font-family:'Oswald',sans-serif;font-weight:700;line-height:1;
+  font-size:clamp(2.6rem,12vw,4.6rem);
+  background:linear-gradient(160deg,var(--pink-l),var(--purple));
+  -webkit-background-clip:text;background-clip:text;color:transparent
+}
+.stat b .e{-webkit-text-fill-color:initial;color:initial;font-size:.42em;vertical-align:.9em;margin-left:-.1em}
+.stat h4{font-family:'Oswald',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:clamp(.82rem,3.4vw,1rem);margin:.2rem 0 .3rem}
+.stat p{font-size:.8rem;color:var(--muted);line-height:1.4;max-width:22ch;margin-inline:auto}
+
+/* ═══════════ ДИАЛОГ / ТЕЛЕФОН ═══════════ */
+.phone-wrap{display:grid;gap:2rem;align-items:center;margin-top:2.4rem}
+@media(min-width:900px){.phone-wrap{grid-template-columns:minmax(0,300px) 1fr;gap:3rem}}
+.phone{
+  width:min(300px,100%);margin-inline:auto;border-radius:38px;padding:.65rem;
+  background:linear-gradient(160deg,#3a3a3a,#101010);box-shadow:0 40px 80px -30px rgba(249,82,162,.5),0 0 0 1px rgba(255,255,255,.1)
+}
+.phone-in{background:#0E0714;border-radius:30px;padding:1.5rem 1rem 1.1rem;position:relative;overflow:hidden}
+.phone-in::before{content:'';position:absolute;top:.45rem;left:50%;translate:-50% 0;width:78px;height:5px;border-radius:99px;background:rgba(255,255,255,.2)}
+.chat{display:grid;gap:.55rem;margin-top:.8rem}
+.msg{max-width:86%;padding:.6rem .8rem;border-radius:14px;font-size:.82rem;line-height:1.35}
+.msg.them{background:#241633;border-bottom-left-radius:5px;justify-self:start}
+.msg.me{background:linear-gradient(135deg,var(--pink),var(--purple));border-bottom-right-radius:5px;justify-self:end}
+.msg .tr{display:block;font-size:.68rem;opacity:.65;margin-top:.25rem}
+.dlg-notes{display:grid;gap:.9rem}
+.dlg-notes li{list-style:none;position:relative;padding-left:1.6rem;font-size:.9rem;line-height:1.5;color:rgba(255,255,255,.85)}
+.dlg-notes li::before{content:'✓';position:absolute;left:0;top:0;color:var(--gold);font-weight:800}
+.dlg-notes b{color:var(--pink)}
+
+/* ═══════════ 4 ШАГА ═══════════ */
+.steps{display:grid;gap:1.8rem;margin-top:2.6rem}
+@media(min-width:760px){.steps{grid-template-columns:repeat(4,1fr);gap:1.2rem}}
+.step{position:relative;text-align:center}
+.step .n{font-family:'Oswald',sans-serif;font-weight:700;font-size:clamp(2.2rem,9vw,3rem);line-height:1;color:var(--pink);display:flex;align-items:center;justify-content:center;gap:.35rem;margin-bottom:.6rem}
+.step .n .e{font-size:.6em}
+.step p{font-size:.86rem;color:var(--muted);line-height:1.5;max-width:26ch;margin-inline:auto}
+.step::after{content:'';display:none}
+@media(min-width:760px){
+  .step:not(:last-child)::after{
+    content:'';display:block;position:absolute;top:1.1rem;right:-.6rem;width:1.2rem;height:1.2rem;
+    border-top:2px solid rgba(249,82,162,.5);border-right:2px solid rgba(249,82,162,.5);rotate:45deg
+  }
+}
+
+/* ═══════════ ДО / ПОСЛЕ ═══════════ */
+.ba{position:relative;margin-top:2.4rem;border-radius:var(--r);overflow:hidden;display:grid}
+@media(min-width:860px){.ba{grid-template-columns:1fr 1fr}}
+.ba>div{padding:clamp(1.3rem,5vw,2.2rem)}
+.ba .before{background:var(--ink-2)}
+.ba .after{background:linear-gradient(135deg,var(--purple),var(--purple-d))}
+.ba h4{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.16em;font-size:.72rem;margin-bottom:.9rem}
+.ba .before h4{color:var(--muted)}
+.ba .after h4{color:var(--gold)}
+.ba li{list-style:none;position:relative;padding-left:1.1rem;font-size:.88rem;line-height:1.45;margin-bottom:.45rem}
+.ba li::before{content:'•';position:absolute;left:0;top:0;opacity:.6}
+.ba .ava{
+  position:absolute;top:50%;left:50%;translate:-50% -50%;z-index:2;
+  width:clamp(74px,16vw,100px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;
+  background:linear-gradient(160deg,var(--gold),var(--pink));font-size:clamp(2rem,7vw,2.8rem);
+  border:5px solid var(--ink);box-shadow:0 12px 40px rgba(0,0,0,.6)
+}
+@media(max-width:859px){.ba .ava{display:none}}
+
+/* ═══════════ ТРЕНАЖЁР ═══════════ */
+.quiz{max-width:620px;margin:2.4rem auto 0;background:var(--ink-2);border:1px solid rgba(255,255,255,.14);border-radius:var(--r);padding:clamp(1.2rem,5vw,2.2rem)}
+.q-bar{height:5px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden;margin-bottom:1.4rem}
+.q-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--gold));transition:width .45s var(--ease)}
+.q-ru{font-size:clamp(1.05rem,4.6vw,1.35rem);font-weight:600;text-align:center;line-height:1.35;margin-bottom:.5rem}
+.q-hint{text-align:center;font-size:.83rem;color:var(--muted);min-height:2.6em;display:grid;place-items:center;padding-inline:.4rem}
+.q-opts{display:grid;gap:.6rem;margin-top:1rem}
+.q-opts button{
+  padding:.9em 1rem;border-radius:12px;border:1.5px solid rgba(255,255,255,.2);text-align:left;
+  font-family:'Oswald',sans-serif;font-weight:500;font-size:clamp(.9rem,3.8vw,1.02rem);letter-spacing:.01em;
+  transition:.25s var(--ease)
+}
+.q-opts button:hover{border-color:var(--gold);transform:translateX(4px)}
+.q-opts button.ok{background:linear-gradient(135deg,#2fa36b,#1b7a4c);border-color:#2fa36b;color:#fff}
+.q-opts button.no{background:var(--pink-d);border-color:var(--pink-d);color:#fff;animation:shk .38s}
+@keyframes shk{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.q-score{text-align:center;margin-top:1.1rem;font-family:'Oswald',sans-serif;letter-spacing:.18em;text-transform:uppercase;font-size:.74rem;color:var(--muted)}
+.q-end{text-align:center;font-family:'Oswald',sans-serif;text-transform:uppercase}
+.q-end .big{display:block;font-size:clamp(2.4rem,11vw,3.6rem);line-height:1;color:var(--gold)}
+
+/* ═══════════ ТАРИФЫ ═══════════ */
+.tariffs{display:grid;gap:1.3rem;margin-top:2.6rem}
+@media(min-width:900px){.tariffs{grid-template-columns:repeat(3,1fr);align-items:start}}
+.tf{background:#fff;color:#141018;border-radius:18px;padding:clamp(1.3rem,5vw,1.9rem);position:relative;transition:transform .4s var(--ease),box-shadow .4s}
+.tf:hover{transform:translateY(-8px);box-shadow:0 30px 60px -26px rgba(249,82,162,.7)}
+.tf--hit{box-shadow:0 0 0 3px var(--gold),0 30px 60px -26px rgba(255,199,113,.7)}
+@media(min-width:900px){.tf--hit{transform:scale(1.04)}.tf--hit:hover{transform:scale(1.04) translateY(-8px)}}
+.tf .tag{position:absolute;top:-.8rem;left:50%;translate:-50% 0;background:var(--gold);color:var(--gold-ink);font-family:'Oswald',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.12em;font-size:.64rem;padding:.45em 1em;border-radius:8px;white-space:nowrap}
+.tf h4{font-size:1.15rem;font-weight:700;color:var(--purple);margin-bottom:.15rem}
+.tf .lvl{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.14em;font-size:.68rem;color:#8b8391;margin-bottom:1.1rem}
+.tf ul{margin-bottom:1.4rem;display:grid;gap:.45rem}
+.tf li{list-style:none;position:relative;padding-left:1.15rem;font-size:.86rem;line-height:1.4;color:#3a3340}
+.tf li::before{content:'•';position:absolute;left:.15rem;top:0;color:var(--pink);font-weight:800}
+.tf li.off{color:#b3adb8}
+.tf li.off::before{content:'–';color:#cfc9d4}
+.tf .price{text-align:center;margin-bottom:1.1rem}
+.tf .price s{display:block;color:#b3adb8;font-size:.95rem;text-decoration-thickness:2px}
+.tf .price b{font-family:'Oswald',sans-serif;font-weight:700;font-size:clamp(2rem,9vw,2.7rem);color:var(--pink);line-height:1}
+.tf .btn{width:100%}
+.guar{display:flex;flex-wrap:wrap;gap:.55rem;justify-content:center;margin-top:2.2rem}
+.guar span{font-size:.76rem;color:var(--muted);border:1px solid rgba(255,255,255,.18);border-radius:99px;padding:.5em 1em}
+
+/* ═══════════ ОБРАТНЫЙ ОТСЧЁТ (только с реальной датой) ═══════════ */
+#cd{display:none;text-align:center;margin-top:2.6rem}
+#cd.on{display:block}
+#cd .lbl{font-size:.82rem;color:var(--muted);margin-bottom:.6rem}
+.cd-row{display:flex;justify-content:center;gap:clamp(.6rem,3vw,1.4rem)}
+.cd-row div{min-width:clamp(56px,16vw,84px)}
+.cd-row b{display:block;font-family:'Oswald',sans-serif;font-weight:700;font-size:clamp(1.9rem,9vw,3.2rem);line-height:1}
+.cd-row small{font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-family:'Oswald',sans-serif}
+
+/* ═══════════ АВТОР ═══════════ */
+.author{display:grid;gap:1.6rem;margin-top:2.4rem;align-items:center}
+@media(min-width:840px){.author{grid-template-columns:auto 1fr;gap:2.4rem}}
+.author .badge{
+  width:clamp(120px,30vw,170px);aspect-ratio:1;border-radius:26px;margin-inline:auto;
+  display:grid;place-items:center;font-family:'Oswald',sans-serif;font-weight:700;
+  font-size:clamp(1.6rem,6vw,2.2rem);letter-spacing:.1em;text-transform:uppercase;
+  background:linear-gradient(150deg,var(--pink),var(--purple));box-shadow:0 24px 60px -24px rgba(249,82,162,.8)
+}
+.author li{list-style:none;position:relative;padding-left:1.4rem;font-size:.92rem;line-height:1.5;margin-bottom:.5rem}
+.author li::before{content:'◆';position:absolute;left:0;top:.3em;font-size:.55em;color:var(--gold)}
+.author b{color:var(--gold)}
+
+/* ═══════════ FOOTER ═══════════ */
+footer{padding:clamp(3rem,10vw,5rem) var(--pad) calc(6.5rem + env(safe-area-inset-bottom));text-align:center;background:radial-gradient(90% 100% at 50% 0%,rgba(132,32,190,.5),transparent 70%),var(--ink)}
+@media(min-width:760px){footer{padding-bottom:3rem}}
+footer .heart{font-size:2.6rem;line-height:1;margin-bottom:.6rem;animation:beat 2.4s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}12%{transform:scale(1.16)}24%{transform:scale(1)}36%{transform:scale(1.1)}}
+footer h3{font-family:'Oswald',sans-serif;font-weight:700;text-transform:uppercase;font-size:clamp(1.7rem,8vw,3.4rem);line-height:.95;margin-bottom:.5rem}
+footer p{color:var(--muted);font-size:.85rem;line-height:1.6}
+
+/* ═══════════ STICKY ═══════════ */
+#sticky{
+  position:fixed;inset:auto 0 0 0;z-index:115;display:flex;align-items:center;justify-content:space-between;gap:.8rem;
+  padding:.65rem var(--pad) calc(.65rem + env(safe-area-inset-bottom));
+  background:rgba(21,10,30,.97);backdrop-filter:blur(14px);border-top:1px solid rgba(255,199,113,.28);
+  translate:0 130%;transition:translate .5s var(--ease)
+}
+#sticky.on{translate:0 0}
+#sticky .p b{display:block;font-family:'Oswald',sans-serif;font-size:1.3rem;line-height:1}
+#sticky .p span{font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+#sticky .btn{padding:.8em 1.2em;font-size:.7rem;letter-spacing:.1em;box-shadow:none}
+@media(min-width:760px){#sticky{display:none}}
+
+/* ═══════════ TOAST ═══════════ */
+#toast{
+  position:fixed;left:50%;bottom:5.5rem;translate:-50% 20px;z-index:130;opacity:0;pointer-events:none;
+  background:var(--gold);color:var(--gold-ink);font-family:'Oswald',sans-serif;font-weight:600;
+  text-transform:uppercase;letter-spacing:.12em;font-size:.72rem;padding:.75em 1.3em;border-radius:10px;
+  transition:opacity .3s,translate .3s var(--ease-b)
+}
+#toast.on{opacity:1;translate:-50% 0}
+
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:8px}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .rv,.rvs{opacity:1;translate:none;scale:1}
+  #hero h1 .ln>span{translate:0 0}.fade{opacity:1;translate:0 0}
+}
+</style>
+</head>
+<body>
+
+<div id="prog"></div>
+
+<nav id="nav">
+  <a class="brand" href="#hero"><i></i>Stellas</a>
+  <a class="btn" href="#tariffs"><span class="wide">Платформа&nbsp;·&nbsp;</span>30&nbsp;€</a>
+</nav>
+
+<!-- ══════════ HERO ══════════ -->
+<header id="hero">
+  <div class="blob" style="width:70vw;height:70vw;background:#F952A2;opacity:.28;top:-18%;left:-14%"></div>
+  <div class="blob" style="width:60vw;height:60vw;background:#8420BE;opacity:.4;bottom:-16%;right:-12%"></div>
+
+  <div class="wrap">
+    <div class="hero-facts">
+      <div><small>Уровень</small><b>A1 — B2</b></div>
+      <div><small>Фраз в статье</small><b>38</b></div>
+      <div><small>Чтение</small><b>12 минут</b></div>
+    </div>
+
+    <h1 class="disp">
+      <span class="ln"><span>JA,</span></span>
+      <span class="ln"><span class="grad">GENAU!</span></span>
+    </h1>
+
+    <p class="hero-sub fade">Как соглашаться по-немецки, когда «Ja-ja» и «Okay» уже стыдно</p>
+
+    <div class="btn-row hero-cta fade">
+      <a class="btn" href="#phrases">Смотреть фразы</a>
+      <a class="btn btn--ghost" href="#trainer">Пройти тренажёр</a>
+    </div>
+
+    <div class="hero-ig fade"><a class="ig" href="#tariffs">◆ Stellas Deutsch</a></div>
+  </div>
+
+  <div class="scroll-hint"><span>Scroll</span><i></i></div>
+</header>
+
+<div class="mq"><div class="mq-t" id="mq"></div></div>
+
+<!-- ══════════ ЭТА СТАТЬЯ ДЛЯ ТЕБЯ ══════════ -->
+<section>
+  <div class="wrap">
+    <p class="eyebrow rv">Проверь себя</p>
+    <h2 class="st disp rv">Эта статья <span class="pink">для тебя</span>, если:</h2>
+
+    <div class="personas">
+      <div class="persona rv" style="--d:0ms">
+        <div class="emo">🙂</div>
+        <h3>Ты киваешь и говоришь «Ja, ja» на любую фразу собеседника</h3>
+        <div class="res">В результате:</div>
+        <p>Заменишь одно универсальное «ja» на пять точных реакций — от нейтрального Genau до сильного Völlig einverstanden.</p>
+        <a class="btn--ghost btn" href="#phrases">Это про меня</a>
+      </div>
+      <div class="persona rv" style="--d:80ms">
+        <div class="emo">😐</div>
+        <h3>Ты хочешь поддержать разговор, но не знаешь чем, кроме «Okay»</h3>
+        <div class="res">В результате:</div>
+        <p>Получишь набор фраз, которые двигают диалог дальше: Das klingt überzeugend, Ja, das sehe ich auch so.</p>
+        <a class="btn--ghost btn" href="#phrases">Это про меня</a>
+      </div>
+      <div class="persona rv" style="--d:160ms">
+        <div class="emo">😰</div>
+        <h3>Тебе нужно согласовать что-то в Amt, с врачом или на работе</h3>
+        <div class="res">В результате:</div>
+        <p>Выучишь Abgemacht, Ich bin einverstanden и конструкции с Zustimmung — язык договорённостей и документов.</p>
+        <a class="btn--ghost btn" href="#zustimmung">Это про меня</a>
+      </div>
+      <div class="persona rv" style="--d:240ms">
+        <div class="emo">🤓</div>
+        <h3>Ты учишь язык давно, но говоришь всё теми же десятью словами</h3>
+        <div class="res">В результате:</div>
+        <p>Расширишь активный словарь на 38 готовых единиц и перестанешь звучать как учебник A1.</p>
+        <a class="btn--ghost btn" href="#trainer">Это про меня</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ САМО СЛОВО ══════════ -->
+<section id="zustimmung">
+  <div class="blob" style="width:50vw;height:50vw;background:#8420BE;opacity:.28;top:10%;left:-20%"></div>
+  <div class="wrap">
+    <p class="eyebrow rv">Начнём с корня</p>
+    <h2 class="st disp rv">Само слово <span class="gold">«согласие»</span></h2>
+
+    <div class="word-card rv">
+      <div class="word-head">
+        <b>die Zustimmung</b>
+        <span>— согласие, одобрение</span>
+      </div>
+      <ul class="coll">
+        <li><span class="de">jemandem seine Zustimmung geben</span> <span class="ru">— давать кому-то своё согласие</span></li>
+        <li><span class="de">jemandem Zustimmung verweigern</span> <span class="ru">— отказывать в согласии</span></li>
+        <li><span class="de">jemandem Zustimmung versagen</span> <span class="ru">— отказывать в согласии</span></li>
+        <li><span class="de">jemandes Zustimmung einholen müssen</span> <span class="ru">— необходимо получить чьё-то согласие</span></li>
+        <li><span class="de">mit Zustimmung des Lehrers</span> <span class="ru">— с согласия учителя</span></li>
+        <li><span class="de">Diese Idee findet nicht meine Zustimmung.</span> <span class="ru">— Я не одобряю эту идею.</span></li>
+        <li><span class="de">Dafür brauchen wir die Zustimmung der Mutter.</span> <span class="ru">— Для этого нам нужно разрешение мамы.</span></li>
+        <li><span class="de">Sein Vorschlag fand lebhafte Zustimmung.</span> <span class="ru">— Его предложение встретило живое одобрение.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ ГРУППЫ ФРАЗ ══════════ -->
+<section id="phrases">
+  <div class="wrap">
+    <p class="eyebrow rv">38 фраз, 7 групп</p>
+    <h2 class="st disp rv">Как сказать <span class="pink">«да»</span> красиво</h2>
+    <p class="rv" style="text-align:center;color:var(--muted);max-width:44ch;margin:0 auto 1.8rem">Переключай группы. Нажми на иконку, чтобы скопировать фразу — вставишь в свои карточки.</p>
+
+    <div class="gnav rv" id="gnav" role="tablist"></div>
+    <div id="groups"></div>
+  </div>
+</section>
+
+<div class="mq"><div class="mq-t" id="mq2" style="animation-duration:40s;animation-direction:reverse"></div></div>
+
+<!-- ══════════ ДИАЛОГ ══════════ -->
+<section>
+  <div class="blob" style="width:55vw;height:55vw;background:#F952A2;opacity:.2;bottom:0;right:-18%"></div>
+  <div class="wrap">
+    <p class="eyebrow rv">Как это звучит вживую</p>
+    <h2 class="st disp rv">Твой диалог <span class="gold">после статьи</span></h2>
+
+    <div class="phone-wrap">
+      <div class="phone rvs">
+        <div class="phone-in">
+          <div class="chat">
+            <div class="msg them">Wir treffen uns um halb drei, ja?<span class="tr">Встречаемся в 14:30, да?</span></div>
+            <div class="msg me">Genau. Abgemacht!<span class="tr">Именно. Договорились!</span></div>
+            <div class="msg them">Und wir nehmen die U-Bahn, das ist schneller.<span class="tr">И поедем на метро, так быстрее.</span></div>
+            <div class="msg me">Da hast du völlig Recht. Ich habe nichts dagegen.<span class="tr">Тут ты абсолютно прав. Я не против.</span></div>
+            <div class="msg them">Danach könnten wir noch Kaffee trinken.<span class="tr">Потом можем ещё выпить кофе.</span></div>
+            <div class="msg me">Gute Idee! Ganz deiner Meinung.<span class="tr">Хорошая идея! Полностью согласен.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <ul class="dlg-notes">
+        <li class="rv" style="--d:0ms"><b>Genau</b> вместо «ja» — подтверждает не факт, а точность формулировки собеседника. Звучит как «именно так».</li>
+        <li class="rv" style="--d:80ms"><b>Abgemacht!</b> закрывает договорённость. После него к теме уже не возвращаются — это разговорный аналог подписи.</li>
+        <li class="rv" style="--d:160ms"><b>Da hast du völlig Recht</b> — признание правоты собеседника, а не согласие с фактом. Частица <em>da</em> привязывает к конкретному моменту: «вот тут ты прав».</li>
+        <li class="rv" style="--d:240ms"><b>Ich habe nichts dagegen</b> — мягкое согласие без энтузиазма. Идеально, когда вам всё равно, но спорить не хочется.</li>
+        <li class="rv" style="--d:320ms"><b>Ganz deiner Meinung</b> — сокращение от <em>Ich bin ganz deiner Meinung</em>. В речи полную форму почти не говорят.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ ТРЕНАЖЁР ══════════ -->
+<section id="trainer">
+  <div class="wrap">
+    <p class="eyebrow rv">Проверка</p>
+    <h2 class="st disp rv">Мини-<span class="pink">тренажёр</span></h2>
+    <p class="rv" style="text-align:center;color:var(--muted);max-width:36ch;margin-inline:auto">Восемь ситуаций. Выбери фразу, которая подходит по смыслу.</p>
+
+    <div class="quiz rv" id="quiz">
+      <div class="q-bar"><i id="qBar"></i></div>
+      <div id="qStage"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 4 ШАГА ══════════ -->
+<section>
+  <div class="wrap">
+    <p class="eyebrow rv">Чтобы фразы остались в голове</p>
+    <h2 class="st disp rv">4 шага <span class="gold">к живой речи</span></h2>
+
+    <div class="steps">
+      <div class="step rv" style="--d:0ms">
+        <div class="n">1 <span class="e">📋</span></div>
+        <p>Выбери три фразы, а не тридцать. Ровно те, которые подходят твоему характеру.</p>
+      </div>
+      <div class="step rv" style="--d:80ms">
+        <div class="n">2 <span class="e">🔁</span></div>
+        <p>Проговори каждую вслух десять раз. Не выучи — а произнеси, чтобы рот запомнил движение.</p>
+      </div>
+      <div class="step rv" style="--d:160ms">
+        <div class="n">3 <span class="e">💬</span></div>
+        <p>Используй их в ближайшем разговоре. В кассе, в чате, в комментарии — где угодно.</p>
+      </div>
+      <div class="step rv" style="--d:240ms">
+        <div class="n">4 <span class="e">➕</span></div>
+        <p>Через неделю добавь ещё три. Так тридцать восемь фраз укладываются за три месяца.</p>
+      </div>
+    </div>
+
+    <div class="btn-row rv"><a class="btn" href="#tariffs">Забрать все гайды</a></div>
+  </div>
+</section>
+
+<!-- ══════════ СТАТЫ ══════════ -->
+<section>
+  <div class="blob" style="width:60vw;height:60vw;background:#8420BE;opacity:.3;top:0;left:50%;translate:-50% 0"></div>
+  <div class="wrap">
+    <p class="eyebrow rv">Платформа Stellas</p>
+    <h2 class="st disp rv">Почему именно <span class="pink">Stellas</span>?</h2>
+
+    <div class="stats">
+      <div class="stat rvs" style="--d:0ms"><b data-c="340" data-s="+"><span>0</span><span class="e">📚</span></b><h4>Гайдов</h4><p>грамматика, лексика и живые фразы от A0 до C1</p></div>
+      <div class="stat rvs" style="--d:70ms"><b data-c="7500" data-s="+"><span>0</span><span class="e">🔊</span></b><h4>Слов</h4><p>с озвучкой и транскрипцией — тренируешь ухо, а не глаза</p></div>
+      <div class="stat rvs" style="--d:140ms"><b data-c="100" data-s="+"><span>0</span><span class="e">🗣️</span></b><h4>Студентов</h4><p>прошли наши разговорные клубы немецкого</p></div>
+      <div class="stat rvs" style="--d:210ms"><b data-c="6" data-s=""><span>0</span><span class="e">📈</span></b><h4>Уровней</h4><p>A0, A1, A2, B1, B2 и C1 — плюс украинская версия в подарок</p></div>
+      <div class="stat rvs" style="--d:280ms"><b data-c="30" data-s=" €"><span>0</span><span class="e">💳</span></b><h4>Один раз</h4><p>без подписки и ежемесячных списаний</p></div>
+      <div class="stat rvs" style="--d:350ms"><b data-c="0" data-s="∞" data-raw="1"><span>∞</span><span class="e">🔓</span></b><h4>Навсегда</h4><p>доступ не сгорает — вернёшься к теме через год</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ ДО / ПОСЛЕ ══════════ -->
+<section>
+  <div class="wrap">
+    <p class="eyebrow rv">Типичный путь</p>
+    <h2 class="st disp rv">До и <span class="gold">после</span></h2>
+
+    <div class="ba rv">
+      <div class="before">
+        <h4>До</h4>
+        <ul>
+          <li>Всё понимает на слух, но отвечает «ja» и «okay»</li>
+          <li>В разговоре берёт паузу и переходит на английский</li>
+          <li>Учит слова списком, забывает через неделю</li>
+          <li>Курсы бросила: слишком быстро и не под её график</li>
+        </ul>
+      </div>
+      <div class="ava">🎯</div>
+      <div class="after">
+        <h4>После</h4>
+        <ul>
+          <li>Реагирует пятью разными фразами вместо одной</li>
+          <li>Договаривается о Termin и подтверждает: Abgemacht!</li>
+          <li>Учит по 15 минут в день, в дороге, офлайн</li>
+          <li>Видит закрытые темы в трекере — прогресс стал цифрой</li>
+        </ul>
+      </div>
+    </div>
+    <p class="rv" style="text-align:center;color:var(--muted);font-size:.76rem;margin-top:1.4rem">Собирательный сценарий на основе опроса подписчиков. Не является гарантией результата.</p>
+  </div>
+</section>
+
+<!-- ══════════ ТАРИФЫ ══════════ -->
+<section id="tariffs">
+  <div class="blob" style="width:70vw;height:70vw;background:#F952A2;opacity:.22;top:6%;right:-24%"></div>
+  <div class="wrap">
+    <p class="eyebrow rv">Выбери доступ</p>
+    <h2 class="st disp rv">Тарифы</h2>
+
+    <div class="tariffs">
+      <div class="tf rv" style="--d:0ms">
+        <h4>Старт</h4>
+        <div class="lvl">A0 — A2</div>
+        <ul>
+          <li>Гайды по грамматике и лексике A0–A2</li>
+          <li>Видео и упражнения с разбором ответов</li>
+          <li>Слова с озвучкой и транскрипцией</li>
+          <li>Флеш-карты, диалоги, трекер в Notion</li>
+          <li>Фильмы, книги и подкасты по уровню</li>
+          <li class="off">Уровни B1–C1</li>
+        </ul>
+        <div class="price"><b>20 €</b></div>
+        <a class="btn" href="#" data-buy="a0a2">Взять старт</a>
+      </div>
+
+      <div class="tf tf--hit rv" style="--d:80ms">
+        <span class="tag">Выгоднее всего · −10 €</span>
+        <h4>Полный путь</h4>
+        <div class="lvl">A0 — C1</div>
+        <ul>
+          <li>Обе платформы: A0–A2 и B1–C1</li>
+          <li>Все 340+ гайдов целиком</li>
+          <li>7500+ слов с озвучкой</li>
+          <li>Экзамены, диалоги, флеш-карты</li>
+          <li>Умный трекер прогресса</li>
+          <li>Платформа A0–A2 на украинском в подарок</li>
+          <li>Работает офлайн на телефоне и ноутбуке</li>
+        </ul>
+        <div class="price"><s>40 €</s><b>30 €</b></div>
+        <a class="btn" href="#" data-buy="full">Забрать весь путь</a>
+      </div>
+
+      <div class="tf rv" style="--d:160ms">
+        <h4>Продвинутый</h4>
+        <div class="lvl">B1 — C1</div>
+        <ul>
+          <li>Гайды уровней B1, B2 и C1</li>
+          <li>Сложная грамматика с разбором</li>
+          <li>Лексика для работы и учёбы</li>
+          <li>Экзаменационные упражнения</li>
+          <li>Подкасты и книги уровня B1+</li>
+          <li class="off">Уровни A0–A2</li>
+        </ul>
+        <div class="price"><b>20 €</b></div>
+        <a class="btn" href="#" data-buy="b1c1">Взять продвинутый</a>
+      </div>
+    </div>
+
+    <div id="cd">
+      <p class="lbl">До конца скидки осталось:</p>
+      <div class="cd-row">
+        <div><b id="cdD">0</b><small>Дней</small></div>
+        <div><b id="cdH">0</b><small>Часов</small></div>
+        <div><b id="cdM">0</b><small>Минут</small></div>
+        <div><b id="cdS">0</b><small>Секунд</small></div>
+      </div>
+    </div>
+
+    <div class="guar">
+      <span>♾️ Доступ навсегда</span>
+      <span>🚫 Без подписки</span>
+      <span>📴 Работает офлайн</span>
+      <span>🇺🇦 Украинская версия в подарок</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ АВТОР ══════════ -->
+<section>
+  <div class="wrap">
+    <p class="eyebrow rv">Кто это собрал</p>
+    <h2 class="st disp rv">Автор <span class="gold">платформы</span></h2>
+
+    <div class="author">
+      <div class="badge rvs">Stellas</div>
+      <ul>
+        <li class="rv" style="--d:0ms">Разговорные клубы немецкого для тех, кто переехал: через них прошли <b>100+ студентов</b></li>
+        <li class="rv" style="--d:70ms">Гайды под реальные ситуации — врач, аптека, Amt, собеседование, транспорт — выросли из запросов этих же студентов</li>
+        <li class="rv" style="--d:140ms">Платформа собрана в Notion: <b>340+ гайдов</b>, у каждого объяснение, видео, упражнение и разбор ответов</li>
+        <li class="rv" style="--d:210ms">Словарь на <b>7500+ слов</b> с озвучкой и транскрипцией, флеш-карты, экзамены и трекер привычек</li>
+        <li class="rv" style="--d:280ms">Доступ покупается один раз и <b>остаётся навсегда</b> — без подписки</li>
+      </ul>
+    </div>
+
+    <div class="btn-row rv"><a class="btn" href="#tariffs">Забрать платформу — 30 €</a></div>
+  </div>
+</section>
+
+<footer>
+  <div class="heart">💛</div>
+  <h3 class="disp">Danke fürs Lesen</h3>
+  <p>
+    Stellas Deutsch · платформа для изучения немецкого A0 — C1<br>
+    Доступ навсегда · Оплата один раз
+  </p>
+</footer>
+
+<div id="sticky">
+  <div class="p"><b>30 €</b><span>весь путь A0→C1</span></div>
+  <a class="btn" href="#tariffs">Забрать</a>
+</div>
+
+<div id="toast">Скопировано</div>
+
+<script>
+(function(){
+'use strict';
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=(s,c)=>(c||document).querySelector(s);
+const $$=(s,c)=>Array.from((c||document).querySelectorAll(s));
+
+/* ═════ ССЫЛКИ НА ОПЛАТУ ═════ */
+const LAVA='https://app.lava.top/801303618?tabId=products&sort=published';
+const BUY_LINKS={a0a2:LAVA, full:LAVA, b1c1:LAVA};
+
+/* ═════ ДАТА ОКОНЧАНИЯ СКИДКИ ═════
+   Пусто — блок обратного отсчёта скрыт (никаких фальшивых таймеров).
+   Поставь реальную дату в формате '2026-09-01T23:59:00+02:00', чтобы включить. */
+const SALE_END='';
+
+/* 1. вход героя */
+const go=()=>$('#hero').classList.add('go');
+requestAnimationFrame(go); setTimeout(go,120); addEventListener('visibilitychange',go);
+
+/* 2. бегущие строки */
+function mq(id,items){const t=$(id);if(!t)return;const h=items.map(x=>'<span>'+x+'</span>').join('');t.innerHTML=h+h;}
+mq('#mq',['Genau!','Abgemacht!','Das stimmt.','Ohne Zweifel.','Ich stimme dir zu.','Selbstverständlich!','Gute Idee!','Völlig einverstanden.']);
+mq('#mq2',['38 фраз','7 групп','340+ гайдов','7500+ слов','A0 → C1','30 € навсегда','Работает офлайн']);
+
+/* 3. прогресс, шапка, липкая кнопка */
+const prog=$('#prog'),nav=$('#nav'),sticky=$('#sticky');
+let tick=false;
+function onScroll(){
+  const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;
+  prog.style.width=(h>0?y/h*100:0)+'%';
+  nav.classList.toggle('solid',y>innerHeight*.5);
+  sticky.classList.toggle('on',y>innerHeight*1.1);
+  tick=false;
+}
+addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(onScroll);}},{passive:true});
+onScroll();
+
+/* 4. появление блоков */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+$$('.rv,.rvs').forEach(el=>io.observe(el));
+
+/* 5. счётчики */
+const cio=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;
+  const el=e.target;cio.unobserve(el);
+  if(el.dataset.raw)return;
+  const to=+el.dataset.c,suf=el.dataset.s||'',out=el.firstElementChild;
+  if(RM){out.textContent=to.toLocaleString('ru-RU')+suf;return;}
+  const t0=performance.now();
+  (function step(now){
+    const p=Math.min((now-t0)/1500,1),e2=1-Math.pow(1-p,3);
+    out.textContent=Math.round(to*e2).toLocaleString('ru-RU')+suf;
+    if(p<1)requestAnimationFrame(step);
+  })(t0);
+}),{threshold:.5});
+$$('[data-c]').forEach(el=>cio.observe(el));
+
+/* 6. ГРУППЫ ФРАЗ */
+const GROUPS=[
+ {key:'recht',tab:'das Recht',title:'Выражения с das Recht',sub:'правота',items:[
+   ['Du hast Recht.','Ты прав.'],
+   ['Du hast völlig Recht.','Ты полностью прав.'],
+   ['Da hast du (haben Sie) völlig Recht.','Тут ты абсолютно прав.']
+ ]},
+ {key:'meinung',tab:'die Meinung',title:'Выражения с die Meinung',sub:'мнение',items:[
+   ['Ich bin deiner (Ihrer) Meinung.','Я придерживаюсь того же мнения, что и ты (Вы).'],
+   ['Ich bin derselben Meinung.','Я придерживаюсь такого же мнения.'],
+   ['Ganz Ihrer / deiner Meinung.','Я тоже так думаю.'],
+   ['Ich habe die gleiche Meinung.','У меня такое же мнение.']
+ ]},
+ {key:'adj',tab:'Прилагательные',title:'Выражения с прилагательными',sub:'короткие реакции',items:[
+   ['Super!','Отлично! Супер!'],
+   ['Natürlich!','Конечно!'],
+   ['Sicher!','Конечно!'],
+   ['Selbstverständlich!','Само собой разумеется!'],
+   ['Genau!','Точно! Именно!']
+ ]},
+ {key:'verb',tab:'Глаголы',title:'Выражения с глаголами',sub:'самая большая группа',items:[
+   ['Ich habe nichts dagegen.','Я не имею ничего против.'],
+   ['Das stimmt.','Верно.'],
+   ['Ich glaube dir.','Я тебе верю.'],
+   ['Ich vertraue dir.','Я тебе доверяю.'],
+   ['Ich bin einverstanden.','Я согласен / согласна.'],
+   ['Völlig einverstanden.','Полностью согласен.'],
+   ['Ich stimme dir zu.','Я согласен с тобой.'],
+   ['Abgemacht!','Договорились!'],
+   ['Ja, das sehe ich auch so.','Да, я такого же мнения.'],
+   ['Das klingt überzeugend.','Звучит убедительно.'],
+   ['Dagegen kann ich nichts einwenden.','Я не могу возразить.']
+ ]},
+ {key:'zweifel',tab:'der Zweifel',title:'Выражения с der Zweifel',sub:'сомнение',items:[
+   ['Da gibt es keinen Zweifel.','Нет никаких сомнений.'],
+   ['Ohne Zweifel.','Без сомнения.']
+ ]},
+ {key:'noun',tab:'Существительные',title:'Выражения с существительными',sub:'оценка предложения',items:[
+   ['Das ist ein guter Vorschlag.','Хорошее предложение.'],
+   ['Gute Idee!','Хорошая идея!'],
+   ['Ich teile deine (Ihre) Ansicht.','Я разделяю твою (Вашу) точку зрения.']
+ ]},
+ {key:'denken',tab:'denken',title:'Выражения с denken',sub:'думать',items:[
+   ['Das denke ich auch.','Я тоже так думаю.'],
+   ['Ich denke genauso.','Я тоже так думаю.']
+ ]}
+];
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+$('#gnav').innerHTML=GROUPS.map((g,i)=>
+  '<button role="tab" data-g="'+g.key+'" aria-selected="'+(i===0)+'">'+esc(g.tab)+' · '+g.items.length+'</button>').join('');
+$('#groups').innerHTML=GROUPS.map((g,i)=>
+  '<div class="group'+(i===0?' on':'')+'" id="g-'+g.key+'">'
+  +'<div class="group-head"><h3>'+esc(g.title)+'</h3><em>— '+esc(g.sub)+'</em></div>'
+  +'<div class="cards">'+g.items.map(([de,ru])=>
+      '<div class="pc"><div class="de">'+esc(de)+'</div><div class="ru">'+esc(ru)+'</div>'
+      +'<button class="copy" data-t="'+esc(de)+'" aria-label="Скопировать фразу">⧉</button></div>').join('')
+  +'</div></div>').join('');
+
+$('#gnav').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-g]');if(!b)return;
+  $$('#gnav button').forEach(x=>x.setAttribute('aria-selected',String(x===b)));
+  $$('.group').forEach(x=>x.classList.toggle('on',x.id==='g-'+b.dataset.g));
+});
+
+/* 7. копирование фразы */
+const toast=$('#toast');let tT=null;
+$('#groups').addEventListener('click',e=>{
+  const b=e.target.closest('.copy');if(!b)return;
+  const done=()=>{
+    b.classList.add('done');b.textContent='✓';
+    toast.classList.add('on');
+    clearTimeout(tT);tT=setTimeout(()=>{toast.classList.remove('on');b.classList.remove('done');b.textContent='⧉';},1400);
+  };
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(b.dataset.t).then(done).catch(()=>{});
+  }else{
+    const ta=document.createElement('textarea');ta.value=b.dataset.t;document.body.appendChild(ta);
+    ta.select();try{document.execCommand('copy');done();}catch(_){}ta.remove();
+  }
+});
+
+/* 8. тренажёр */
+const QS=[
+ {ru:'Собеседник назвал точное время встречи. Подтверди, что всё верно.',a:'Genau!',w:['Vielleicht.','Ich glaube nicht.']},
+ {ru:'Вы обо всём договорились. Закрой тему одним словом.',a:'Abgemacht!',w:['Mal sehen.','Wie bitte?']},
+ {ru:'Тебе, честно говоря, всё равно, но возражать не хочешь.',a:'Ich habe nichts dagegen.',w:['Auf keinen Fall.','Das stimmt nicht.']},
+ {ru:'Коллега привёл сильный аргумент. Признай его правоту.',a:'Da hast du völlig Recht.',w:['Das ist mir egal.','Ich bezweifle das.']},
+ {ru:'Тебя спрашивают, разделяешь ли ты мнение начальницы.',a:'Ganz Ihrer Meinung.',w:['Ohne mich.','Keine Ahnung.']},
+ {ru:'Друг предложил встретиться в парке. Похвали идею.',a:'Gute Idee!',w:['Schade.','Leider nicht.']},
+ {ru:'Ты уверен на сто процентов и хочешь это подчеркнуть.',a:'Ohne Zweifel.',w:['Vielleicht schon.','Eher nicht.']},
+ {ru:'Аргументы собеседника тебя убедили. Скажи это прямо.',a:'Das klingt überzeugend.',w:['Das ist Unsinn.','Ich verstehe nicht.']}
+];
+(function trainer(){
+  const stage=$('#qStage'),bar=$('#qBar');if(!stage)return;
+  let i=0,score=0,lock=false;
+  const shuffle=a=>{const r=a.slice();for(let k=r.length-1;k>0;k--){const j=(k*7+i*3)%(k+1);[r[k],r[j]]=[r[j],r[k]];}return r;};
+  function render(){
+    const q=QS[i];
+    bar.style.width=(i/QS.length*100)+'%';
+    stage.innerHTML='<p class="q-ru">'+esc(q.ru)+'</p><p class="q-hint" id="qHint">Выбери подходящую фразу</p>'
+      +'<div class="q-opts">'+shuffle([q.a].concat(q.w)).map(o=>'<button data-o="'+esc(o)+'">'+esc(o)+'</button>').join('')+'</div>'
+      +'<p class="q-score">'+score+' / '+QS.length+'</p>';
+    lock=false;
+  }
+  function finish(){
+    bar.style.width='100%';
+    const msg=score>=7?'Отличный результат. Эти фразы у тебя уже активные.'
+            :score>=4?'Хорошая база. Осталось довести до автоматизма.'
+            :'Нормально для первого раза — вернись к карточкам и пройди ещё раз.';
+    stage.innerHTML='<div class="q-end"><span class="big">'+score+' / '+QS.length+'</span>'
+      +'<p style="margin-top:.9rem;text-transform:none;font-family:Inter,sans-serif;color:var(--muted)">'+msg+'</p>'
+      +'<div class="btn-row"><a class="btn" href="#tariffs">Учить дальше на платформе</a>'
+      +'<button class="btn btn--ghost" id="qAgain">Ещё раз</button></div></div>';
+    $('#qAgain').addEventListener('click',()=>{i=0;score=0;render();});
+  }
+  stage.addEventListener('click',e=>{
+    const b=e.target.closest('.q-opts button');if(!b||lock)return;
+    lock=true;
+    const q=QS[i];
+    if(b.dataset.o===q.a){b.classList.add('ok');score++;$('#qHint').textContent='Верно';}
+    else{b.classList.add('no');$$('.q-opts button',stage).forEach(x=>{if(x.dataset.o===q.a)x.classList.add('ok');});
+         $('#qHint').textContent='Правильно: '+q.a;}
+    setTimeout(()=>{i++;i>=QS.length?finish():render();},1300);
+  });
+  render();
+})();
+
+/* 9. кнопки оплаты */
+$$('[data-buy]').forEach(b=>{
+  const u=BUY_LINKS[b.dataset.buy];
+  if(u){b.href=u;b.target='_blank';b.rel='noopener';return;}
+  b.addEventListener('click',e=>{e.preventDefault();alert('Не задана ссылка на оплату для тарифа «'+b.dataset.buy+'». Заполни BUY_LINKS в index.html.');});
+});
+
+/* 10. обратный отсчёт — только если задана реальная дата */
+(function countdown(){
+  if(!SALE_END)return;
+  const end=new Date(SALE_END).getTime();
+  if(isNaN(end))return;
+  const box=$('#cd');
+  function upd(){
+    const left=end-Date.now();
+    if(left<=0){box.classList.remove('on');return;}
+    box.classList.add('on');
+    const s=Math.floor(left/1000);
+    $('#cdD').textContent=Math.floor(s/86400);
+    $('#cdH').textContent=String(Math.floor(s%86400/3600)).padStart(2,'0');
+    $('#cdM').textContent=String(Math.floor(s%3600/60)).padStart(2,'0');
+    $('#cdS').textContent=String(s%60).padStart(2,'0');
+  }
+  upd();setInterval(upd,1000);
+})();
+})();
+</script>
+</body>
+</html>
