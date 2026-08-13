@@ -359,6 +359,62 @@ footer p{color:var(--muted);font-size:.85rem;line-height:1.6}
 #toast.on{opacity:1;translate:-50% 0}
 
 /* ═══════════════════════════════════════════════════════
+   ЦВЕТНЫЕ СЕКЦИИ — сайт не должен быть чёрным листом
+   ═══════════════════════════════════════════════════════ */
+.sec--deep  {background:linear-gradient(180deg,#2C0B47 0%,#160726 100%)}
+.sec--violet{background:linear-gradient(200deg,#3A0E63 0%,#1D0930 55%,#2B0B46 100%)}
+.sec--pink  {background:linear-gradient(160deg,#F0479A 0%,#B72A82 48%,#7A1C9E 100%)}
+.sec--grape {background:linear-gradient(170deg,#6E17B8 0%,#3B0F5C 100%)}
+.sec--cream {background:linear-gradient(180deg,#FFF6EA 0%,#FFE3C4 100%);color:#2B1233}
+.sec--gold  {background:linear-gradient(150deg,#FFD48A 0%,#FFB44D 55%,#F58C3C 100%);color:#3A2200}
+
+/* мягкий стык секций */
+.sec--cream+.sec--violet,.sec--gold+.sec--violet{box-shadow:0 -30px 60px -20px rgba(0,0,0,.45)}
+
+/* ——— светлые секции: перекрашиваем содержимое ——— */
+.sec--cream .eyebrow{color:#C42B78}
+.sec--gold  .eyebrow{color:#7A1C9E}
+.sec--cream h2.st,.sec--gold h2.st{color:inherit}
+.sec--cream h2.st .pink{color:#D6337F}
+.sec--gold  h2.st .pink{color:#7A1C9E}
+.sec--cream h2.st .gold,.sec--gold h2.st .gold{color:#8420BE}
+.sec--cream .disp.d3,.sec--gold .disp.d3{
+  text-shadow:1px 1px 0 rgba(255,255,255,.9),2px 2px 0 rgba(0,0,0,.1),4px 5px 12px rgba(122,28,158,.28)
+}
+.sec--cream .lead,.sec--gold .lead{color:rgba(43,18,51,.72)}
+
+/* карточка со словом на светлом */
+.sec--cream .word-card{
+  background:linear-gradient(150deg,#fff,#FFF0DE);
+  border:1px solid rgba(122,28,158,.18);
+  box-shadow:0 26px 60px -30px rgba(122,28,158,.5)
+}
+.sec--cream .word-head{border-bottom-color:rgba(122,28,158,.2)}
+.sec--cream .word-head span{color:#C42B78}
+.sec--cream .coll li::before{color:#8420BE}
+.sec--cream .coll .de{color:#2B1233}
+.sec--cream .coll .ru{color:rgba(43,18,51,.66)}
+
+/* шаги на золотом */
+.sec--gold .step .n{color:#7A1C9E}
+.sec--gold .step p{color:rgba(58,34,0,.78)}
+.sec--gold .step:not(:last-child)::after{border-color:rgba(122,28,158,.45)}
+.sec--gold .btn{background:linear-gradient(180deg,#4E0F76,#2C0B47);color:#FFE3C4;box-shadow:0 14px 36px -12px rgba(78,15,118,.7)}
+
+/* до / после на кремовом */
+.sec--cream .ba .before{background:#fff;color:#2B1233;box-shadow:inset 0 0 0 1px rgba(43,18,51,.1)}
+.sec--cream .ba .before h4{color:rgba(43,18,51,.5)}
+.sec--cream .ba .ava{border-color:#FFF0DE}
+.sec--cream .note,.sec--cream .rv[style*="0.76"]{color:rgba(43,18,51,.6)}
+
+/* розовая секция */
+.sec--pink .dlg-notes li{color:rgba(255,255,255,.94)}
+.sec--pink .dlg-notes li::before{color:#FFE3C4}
+.sec--pink .dlg-notes b{color:#FFD48A}
+.sec--pink .author li::before{color:#FFE3C4}
+.sec--pink .author b{color:#FFD48A}
+
+/* ═══════════════════════════════════════════════════════
    3D + РИСОВАННЫЙ ВИЗУАЛ
    ═══════════════════════════════════════════════════════ */
 
@@ -469,6 +525,153 @@ footer p{color:var(--muted);font-size:.85rem;line-height:1.6}
 /* ——— конфетти ——— */
 .confetti{position:fixed;width:9px;height:14px;pointer-events:none;z-index:140;border-radius:2px}
 
+/* ═══════════════════════════════════════════════════════
+   МНОГОСТУПЕНЧАТАЯ СЦЕНА РАЗГОВОРА
+   Один таймлайн 16s, шесть фаз, все группы синхронны
+   ═══════════════════════════════════════════════════════ */
+.scene-wrap{margin-top:2rem}
+.scene-box{
+  position:relative;border-radius:24px;overflow:hidden;cursor:pointer;
+  background:radial-gradient(80% 90% at 50% 15%,rgba(255,255,255,.16),rgba(0,0,0,.28));
+  border:1px solid rgba(255,255,255,.2);box-shadow:0 30px 70px -30px rgba(0,0,0,.7)
+}
+.scene{display:block;width:100%;height:auto}
+.scene-box .pausebtn{
+  position:absolute;bottom:.7rem;right:.7rem;z-index:3;
+  font-family:'Oswald',sans-serif;font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;
+  padding:.5em .9em;border-radius:9px;background:rgba(0,0,0,.42);color:#fff;border:1px solid rgba(255,255,255,.3);
+  backdrop-filter:blur(4px)
+}
+.scene-wrap.paused *{animation-play-state:paused!important}
+
+/* общий таймлайн */
+.scene .anim{animation-duration:16s;animation-iteration-count:infinite;animation-timing-function:ease-in-out}
+
+/* фаза 1 — А задаёт вопрос */
+.bubA{opacity:0;transform-origin:150px 150px;animation-name:kBubA}
+@keyframes kBubA{
+  0%,2%{opacity:0;transform:scale(.4) translateY(18px)}
+  6%{opacity:1;transform:scale(1.07) translateY(0)}
+  8%,21%{opacity:1;transform:scale(1)}
+  25%,100%{opacity:0;transform:scale(.88) translateY(-10px)}
+}
+/* фаза 2 — B впадает в ступор */
+.eyesCalm{animation-name:kCalm}
+@keyframes kCalm{0%,20%{opacity:1}23%,60%{opacity:0}64%,100%{opacity:1}}
+.eyesPanic{opacity:0;animation-name:kPanic}
+@keyframes kPanic{0%,20%{opacity:0}23%,58%{opacity:1}62%,100%{opacity:0}}
+.mouthFlat{opacity:0;animation-name:kFlat}
+@keyframes kFlat{0%,20%{opacity:0}23%,60%{opacity:1}64%,100%{opacity:0}}
+.mouthSmile{opacity:0;animation-name:kSmile}
+@keyframes kSmile{0%,62%{opacity:0}66%,92%{opacity:1}96%,100%{opacity:0}}
+.chB{transform-origin:490px 300px;animation-name:kChB}
+@keyframes kChB{
+  0%,21%{transform:none}
+  24%{transform:rotate(-3deg)}27%{transform:rotate(3deg)}30%{transform:rotate(-2deg)}
+  33%,62%{transform:none}
+  66%{transform:translateY(-14px) scale(1.03)}70%{transform:translateY(0) scale(1)}
+  74%{transform:translateY(-8px)}78%,100%{transform:none}
+}
+.panic{opacity:0;animation-name:kPanicG}
+@keyframes kPanicG{0%,21%{opacity:0}25%,44%{opacity:1}48%,100%{opacity:0}}
+.drop{animation-name:kDrop;animation-timing-function:ease-in}
+.d2{animation-delay:-.9s}
+@keyframes kDrop{
+  0%,22%{transform:translateY(-6px);opacity:0}
+  26%{opacity:1}
+  34%{transform:translateY(26px);opacity:0}
+  35%,100%{opacity:0}
+}
+/* фаза 3 — перебор неправильных вариантов */
+.think{opacity:0;transform-origin:512px 120px;animation-name:kThink}
+@keyframes kThink{
+  0%,38%{opacity:0;transform:scale(.6)}
+  42%{opacity:1;transform:scale(1.05)}
+  44%,58%{opacity:1;transform:scale(1)}
+  62%,100%{opacity:0;transform:scale(.85)}
+}
+.tw{opacity:0;animation-name:kWord;animation-duration:16s;animation-iteration-count:infinite}
+@keyframes kWord{0%,100%{opacity:0}}
+.tw1{animation-name:kW1}.tw2{animation-name:kW2}.tw3{animation-name:kW3}
+@keyframes kW1{0%,42%{opacity:0}44%,48%{opacity:1}50%,100%{opacity:0}}
+@keyframes kW2{0%,49%{opacity:0}51%,54%{opacity:1}56%,100%{opacity:0}}
+@keyframes kW3{0%,55%{opacity:0}57%,59%{opacity:1}61%,100%{opacity:0}}
+/* фаза 4 — вспышка и правильный ответ */
+.flash{opacity:0;transform-origin:512px 92px;animation-name:kFlash}
+@keyframes kFlash{
+  0%,61%{opacity:0;transform:scale(.2)}
+  63%{opacity:.95;transform:scale(1.5)}
+  67%,100%{opacity:0;transform:scale(2.2)}
+}
+.bubB{opacity:0;transform-origin:512px 130px;animation-name:kBubB}
+@keyframes kBubB{
+  0%,62%{opacity:0;transform:scale(.3) rotate(-8deg)}
+  66%{opacity:1;transform:scale(1.12) rotate(2deg)}
+  69%,88%{opacity:1;transform:scale(1) rotate(0)}
+  93%,100%{opacity:0;transform:scale(.9)}
+}
+/* фаза 5 — оба довольны, летят искры */
+.chA{transform-origin:170px 300px;animation-name:kChA}
+@keyframes kChA{
+  0%,66%{transform:none}
+  70%{transform:translateY(-10px) rotate(-2deg)}
+  74%{transform:translateY(0) rotate(0)}
+  78%{transform:translateY(-6px)}82%,100%{transform:none}
+}
+.spark{opacity:0;animation-name:kSpark}
+.spark:nth-child(1){animation-delay:-.1s}.spark:nth-child(2){animation-delay:-.35s}
+.spark:nth-child(3){animation-delay:-.6s}.spark:nth-child(4){animation-delay:-.85s}
+.spark:nth-child(5){animation-delay:-1.1s}.spark:nth-child(6){animation-delay:-1.35s}
+@keyframes kSpark{
+  0%,66%{opacity:0;transform:scale(.2) rotate(0)}
+  70%{opacity:1;transform:scale(1.2) rotate(60deg)}
+  80%{opacity:.9;transform:scale(1) rotate(140deg)}
+  88%,100%{opacity:0;transform:scale(.4) rotate(220deg)}
+}
+/* подписи фаз — подсвечиваются синхронно со сценой */
+.scene-steps{list-style:none;display:grid;gap:.55rem;margin-top:1.4rem;counter-reset:sc}
+@media(min-width:820px){.scene-steps{grid-template-columns:repeat(4,1fr);gap:.9rem}}
+.scene-steps li{
+  counter-increment:sc;position:relative;padding:.75rem .9rem .75rem 2.6rem;border-radius:12px;
+  font-size:.85rem;line-height:1.4;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);
+  color:rgba(255,255,255,.7);animation-duration:16s;animation-iteration-count:infinite
+}
+.scene-steps li::before{
+  content:counter(sc);position:absolute;left:.75rem;top:.7rem;
+  width:1.5rem;height:1.5rem;border-radius:7px;display:grid;place-items:center;
+  font-family:'Oswald',sans-serif;font-weight:700;font-size:.8rem;
+  background:rgba(255,255,255,.18);color:#fff
+}
+.scene-steps li:nth-child(1){animation-name:kS1}
+.scene-steps li:nth-child(2){animation-name:kS2}
+.scene-steps li:nth-child(3){animation-name:kS3}
+.scene-steps li:nth-child(4){animation-name:kS4}
+@keyframes kS1{0%,3%{background:rgba(255,255,255,.08);color:rgba(255,255,255,.7)}6%,22%{background:#FFD48A;color:#3A2200;border-color:#FFD48A}26%,100%{background:rgba(255,255,255,.08);color:rgba(255,255,255,.7)}}
+@keyframes kS2{0%,22%{background:rgba(255,255,255,.08);color:rgba(255,255,255,.7)}26%,42%{background:#FFD48A;color:#3A2200;border-color:#FFD48A}46%,100%{background:rgba(255,255,255,.08);color:rgba(255,255,255,.7)}}
+@keyframes kS3{0%,40%{background:rgba(255,255,255,.08);color:rgba(255,255,255,.7)}44%,58%{background:#FFD48A;color:#3A2200;border-color:#FFD48A}62%,100%{background:rgba(255,255,255,.08);color:rgba(255,255,255,.7)}}
+@keyframes kS4{0%,62%{background:rgba(255,255,255,.08);color:rgba(255,255,255,.7)}66%,88%{background:#FFD48A;color:#3A2200;border-color:#FFD48A}92%,100%{background:rgba(255,255,255,.08);color:rgba(255,255,255,.7)}}
+
+/* ——— анимированные иконки шагов ——— */
+.stepico{width:clamp(56px,15vw,72px);height:auto;margin:0 auto .5rem;display:block;overflow:visible}
+.si-check{stroke-dasharray:34;stroke-dashoffset:34;animation:siCheck 3.4s ease-in-out infinite}
+@keyframes siCheck{0%,18%{stroke-dashoffset:34}42%,78%{stroke-dashoffset:0}96%,100%{stroke-dashoffset:34}}
+.si-wave{transform-origin:22px 32px;animation:siWave 2.6s ease-out infinite}
+.si-wave2{animation-delay:.45s}.si-wave3{animation-delay:.9s}
+@keyframes siWave{0%{opacity:0;transform:scale(.4)}25%{opacity:1}100%{opacity:0;transform:scale(1.5)}}
+.si-b1{animation:siPop 3s ease-in-out infinite}
+.si-b2{animation:siPop 3s ease-in-out infinite;animation-delay:1.5s}
+@keyframes siPop{0%,10%{opacity:0;transform:translateY(6px) scale(.7)}22%,46%{opacity:1;transform:none}58%,100%{opacity:0;transform:translateY(-6px) scale(.9)}}
+.si-card{animation:siStack 3.6s ease-in-out infinite}
+.si-card2{animation-delay:.6s}.si-card3{animation-delay:1.2s}
+@keyframes siStack{0%,8%{opacity:0;transform:translateY(18px)}26%,84%{opacity:1;transform:none}96%,100%{opacity:0;transform:translateY(-8px)}}
+
+@media(prefers-reduced-motion:reduce){
+  .scene .anim,.scene-steps li,.stepico *{animation:none!important}
+  .bubA,.bubB,.think,.panic,.eyesPanic,.spark,.flash{opacity:1}
+  .eyesCalm,.mouthFlat{opacity:0}
+  .scene-steps li:nth-child(1){background:#FFD48A;color:#3A2200}
+}
+
 @media(prefers-reduced-motion:reduce){
   .ring.auto,.fl--a,.fl--b,.fl--c,.coin-in,.rb-a,.rb-b,.face .eye,.face .bub,.phone{animation:none!important}
   .phone{transform:none}
@@ -547,7 +750,7 @@ footer p{color:var(--muted);font-size:.85rem;line-height:1.6}
 <div class="mq"><div class="mq-t" id="mq"></div></div>
 
 <!-- ══════════ ЭТА СТАТЬЯ ДЛЯ ТЕБЯ ══════════ -->
-<section>
+<section class="sec--deep">
   <div class="wrap">
     <p class="eyebrow rv">Проверь себя</p>
     <h2 class="st disp rv">Эта статья <span class="pink">для тебя</span>, если:</h2>
@@ -623,8 +826,105 @@ footer p{color:var(--muted);font-size:.85rem;line-height:1.6}
   </div>
 </section>
 
+<!-- ══════════ АНИМИРОВАННАЯ СЦЕНА ══════════ -->
+<section class="sec--grape">
+  <div class="wrap">
+    <p class="eyebrow rv">Знакомая сцена</p>
+    <h2 class="st disp d3 rv">Что происходит <span class="gold">на самом деле</span></h2>
+
+    <div class="scene-wrap rv">
+      <div class="scene-box" id="sceneBox">
+        <button class="pausebtn" id="pauseBtn" aria-pressed="false">⏸ Пауза</button>
+        <svg class="scene" viewBox="0 0 660 380" role="img" aria-label="Анимация: собеседник задаёт вопрос, вы теряетесь, перебираете варианты и находите нужную фразу">
+          <defs>
+            <linearGradient id="sA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF9ACD"/><stop offset="1" stop-color="#E0328A"/></linearGradient>
+            <linearGradient id="sB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD48A"/><stop offset="1" stop-color="#F0902F"/></linearGradient>
+            <linearGradient id="flr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8420BE" stop-opacity="0"/><stop offset=".5" stop-color="#F952A2" stop-opacity=".55"/><stop offset="1" stop-color="#8420BE" stop-opacity="0"/></linearGradient>
+            <radialGradient id="fl"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#FFD48A"/><stop offset="1" stop-color="#FFD48A" stop-opacity="0"/></radialGradient>
+          </defs>
+
+          <ellipse cx="330" cy="348" rx="280" ry="15" fill="url(#flr)"/>
+
+          <!-- персонаж A -->
+          <g class="chA anim">
+            <path d="M112 346c0-48 26-76 58-76s58 28 58 76Z" fill="url(#sA)"/>
+            <circle cx="170" cy="230" r="41" fill="#FFE9D2"/>
+            <path d="M131 224a39 39 0 0 1 78 0c0-11-8-31-39-31s-39 20-39 31Z" fill="#5C1486"/>
+            <circle cx="157" cy="232" r="4.6" fill="#3A1440"/>
+            <circle cx="184" cy="232" r="4.6" fill="#3A1440"/>
+            <path d="M159 248q11 9 22 0" stroke="#3A1440" stroke-width="3.6" fill="none" stroke-linecap="round"/>
+          </g>
+
+          <!-- персонаж B -->
+          <g class="chB anim">
+            <path d="M432 346c0-48 26-76 58-76s58 28 58 76Z" fill="url(#sB)"/>
+            <circle cx="490" cy="230" r="41" fill="#FFE9D2"/>
+            <path d="M451 218c7-25 64-25 78 4 3-27-14-39-39-39s-41 15-39 35Z" fill="#3A0E63"/>
+            <g class="eyesCalm anim"><circle cx="477" cy="232" r="4.6" fill="#3A1440"/><circle cx="504" cy="232" r="4.6" fill="#3A1440"/></g>
+            <g class="eyesPanic anim">
+              <circle cx="475" cy="231" r="12" fill="#fff" stroke="#3A1440" stroke-width="2.4"/>
+              <circle cx="506" cy="231" r="12" fill="#fff" stroke="#3A1440" stroke-width="2.4"/>
+              <circle cx="475" cy="233" r="5" fill="#3A1440"/><circle cx="506" cy="233" r="5" fill="#3A1440"/>
+            </g>
+            <path class="mouthFlat anim" d="M478 250h24" stroke="#3A1440" stroke-width="3.6" stroke-linecap="round" fill="none"/>
+            <path class="mouthSmile anim" d="M476 246q14 12 28 0" stroke="#3A1440" stroke-width="3.6" stroke-linecap="round" fill="none"/>
+          </g>
+
+          <!-- 1. реплика A -->
+          <g class="bubA anim">
+            <path d="M28 44h270a18 18 0 0 1 18 18v62a18 18 0 0 1-18 18H136l-28 26 5-26H28a18 18 0 0 1-18-18V62a18 18 0 0 1 18-18Z" fill="#fff"/>
+            <text x="163" y="86" text-anchor="middle" font-family="Oswald,sans-serif" font-size="23" fill="#2B1233">Wir treffen uns</text>
+            <text x="163" y="116" text-anchor="middle" font-family="Oswald,sans-serif" font-size="23" fill="#8420BE">um halb drei?</text>
+          </g>
+
+          <!-- 2. ступор -->
+          <g class="panic anim">
+            <text x="556" y="188" font-family="Oswald,sans-serif" font-weight="700" font-size="44" fill="#FFD48A">?</text>
+            <g class="drop d1 anim"><path d="M434 190c0 0 8 11 8 16a8 8 0 0 1-16 0c0-5 8-16 8-16Z" fill="#8FDBFF"/></g>
+            <g class="drop d2 anim"><path d="M549 208c0 0 7 10 7 14a7 7 0 0 1-14 0c0-4 7-14 7-14Z" fill="#8FDBFF"/></g>
+          </g>
+
+          <!-- 3. перебор вариантов -->
+          <g class="think anim">
+            <circle cx="418" cy="168" r="8" fill="#fff" opacity=".85"/>
+            <circle cx="434" cy="146" r="13" fill="#fff" opacity=".92"/>
+            <rect x="386" y="52" width="256" height="76" rx="38" fill="#fff"/>
+            <text class="tw tw1" x="514" y="100" text-anchor="middle" font-family="Oswald,sans-serif" font-size="28" fill="#B72A82">ja…?</text>
+            <text class="tw tw2" x="514" y="100" text-anchor="middle" font-family="Oswald,sans-serif" font-size="28" fill="#B72A82">okay…?</text>
+            <text class="tw tw3" x="514" y="100" text-anchor="middle" font-family="Oswald,sans-serif" font-size="28" fill="#B72A82">hmm…</text>
+          </g>
+
+          <!-- 4. вспышка + верный ответ -->
+          <circle class="flash anim" cx="512" cy="96" r="60" fill="url(#fl)"/>
+          <g class="bubB anim">
+            <path d="M382 46h240a18 18 0 0 1 18 18v64a18 18 0 0 1-18 18h-92l-28 26 5-26H382a18 18 0 0 1-18-18V64a18 18 0 0 1 18-18Z" fill="#FFD48A"/>
+            <text x="502" y="108" text-anchor="middle" font-family="Oswald,sans-serif" font-weight="700" font-size="42" fill="#3A2200">Genau!</text>
+          </g>
+
+          <!-- 5. искры -->
+          <g class="sparks">
+            <path class="spark anim" d="M300 120l6 14 14 6-14 6-6 14-6-14-14-6 14-6z" fill="#FFD48A"/>
+            <path class="spark anim" d="M600 150l5 11 11 5-11 5-5 11-5-11-11-5 11-5z" fill="#FF9ACD"/>
+            <path class="spark anim" d="M250 250l5 11 11 5-11 5-5 11-5-11-11-5 11-5z" fill="#8FDBFF"/>
+            <path class="spark anim" d="M580 262l6 13 13 6-13 6-6 13-6-13-13-6 13-6z" fill="#FFD48A"/>
+            <path class="spark anim" d="M352 60l5 11 11 5-11 5-5 11-5-11-11-5 11-5z" fill="#FF9ACD"/>
+            <path class="spark anim" d="M330 300l5 10 10 5-10 5-5 10-5-10-10-5 10-5z" fill="#fff"/>
+          </g>
+        </svg>
+      </div>
+
+      <ol class="scene-steps">
+        <li>Собеседник задаёт обычный вопрос про время</li>
+        <li>Вы всё поняли — но ответить нечем, кроме «ja»</li>
+        <li>В голове перебор: ja? okay? hmm? Пауза растёт</li>
+        <li>Одно слово закрывает вопрос: <b>Genau!</b></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
 <!-- ══════════ САМО СЛОВО ══════════ -->
-<section id="zustimmung">
+<section id="zustimmung" class="sec--cream">
   <div class="blob" style="width:50vw;height:50vw;background:#8420BE;opacity:.28;top:10%;left:-20%"></div>
   <div class="wrap">
     <p class="eyebrow rv">Начнём с корня</p>
@@ -650,7 +950,7 @@ footer p{color:var(--muted);font-size:.85rem;line-height:1.6}
 </section>
 
 <!-- ══════════ ГРУППЫ ФРАЗ ══════════ -->
-<section id="phrases">
+<section id="phrases" class="sec--violet">
   <div class="wrap">
     <p class="eyebrow rv">38 фраз, 7 групп</p>
     <h2 class="st disp rv">Как сказать <span class="pink">«да»</span> красиво</h2>
@@ -680,7 +980,7 @@ footer p{color:var(--muted);font-size:.85rem;line-height:1.6}
 </div>
 
 <!-- ══════════ ДИАЛОГ ══════════ -->
-<section>
+<section class="sec--pink">
   <div class="blob" style="width:55vw;height:55vw;background:#F952A2;opacity:.2;bottom:0;right:-18%"></div>
   <div class="wrap">
     <p class="eyebrow rv">Как это звучит вживую</p>
@@ -712,7 +1012,7 @@ footer p{color:var(--muted);font-size:.85rem;line-height:1.6}
 </section>
 
 <!-- ══════════ ТРЕНАЖЁР ══════════ -->
-<section id="trainer">
+<section id="trainer" class="sec--deep">
   <div class="wrap">
     <p class="eyebrow rv">Проверка</p>
     <h2 class="st disp rv">Мини-<span class="pink">тренажёр</span></h2>
@@ -726,26 +1026,49 @@ footer p{color:var(--muted);font-size:.85rem;line-height:1.6}
 </section>
 
 <!-- ══════════ 4 ШАГА ══════════ -->
-<section>
+<section class="sec--gold">
   <div class="wrap">
     <p class="eyebrow rv">Чтобы фразы остались в голове</p>
     <h2 class="st disp rv">4 шага <span class="gold">к живой речи</span></h2>
 
     <div class="steps">
       <div class="step rv" style="--d:0ms">
-        <div class="n">1 <span class="e">📋</span></div>
+        <svg class="stepico" viewBox="0 0 64 64" aria-hidden="true">
+  <rect x="10" y="8" width="44" height="50" rx="8" fill="#7A1C9E" opacity=".16"/>
+  <rect x="10" y="8" width="44" height="50" rx="8" fill="none" stroke="#7A1C9E" stroke-width="3"/>
+  <path d="M20 24h24M20 34h24M20 44h14" stroke="#7A1C9E" stroke-width="3" stroke-linecap="round" opacity=".45"/>
+  <path class="si-check" d="M20 34l8 9 17-20" stroke="#E0328A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</svg>
+        <div class="n">1</div>
         <p>Выбери три фразы, а не тридцать. Ровно те, которые подходят твоему характеру.</p>
       </div>
       <div class="step rv" style="--d:80ms">
-        <div class="n">2 <span class="e">🔁</span></div>
+        <svg class="stepico" viewBox="0 0 64 64" aria-hidden="true">
+  <path d="M14 26h9l12-10v32l-12-10h-9z" fill="#7A1C9E"/>
+  <g fill="none" stroke="#E0328A" stroke-width="3.4" stroke-linecap="round">
+    <path class="si-wave" d="M42 24a12 12 0 0 1 0 16" transform-origin="42px 32px"/>
+    <path class="si-wave si-wave2" d="M48 18a20 20 0 0 1 0 28" transform-origin="48px 32px"/>
+    <path class="si-wave si-wave3" d="M54 12a28 28 0 0 1 0 40" transform-origin="54px 32px"/>
+  </g>
+</svg>
+        <div class="n">2</div>
         <p>Проговори каждую вслух десять раз. Не выучи — а произнеси, чтобы рот запомнил движение.</p>
       </div>
       <div class="step rv" style="--d:160ms">
-        <div class="n">3 <span class="e">💬</span></div>
+        <svg class="stepico" viewBox="0 0 64 64" aria-hidden="true">
+  <g class="si-b1"><path d="M6 14h30a6 6 0 0 1 6 6v14a6 6 0 0 1-6 6H20l-9 8 2-8H6a6 6 0 0 1-6-6V20a6 6 0 0 1 6-6Z" transform="translate(4 2)" fill="#7A1C9E"/></g>
+  <g class="si-b2"><path d="M22 30h30a6 6 0 0 1 6 6v14a6 6 0 0 1-6 6h-8l2 8-9-8H22a6 6 0 0 1-6-6V36a6 6 0 0 1 6-6Z" transform="translate(2 -2)" fill="#E0328A"/></g>
+</svg>
+        <div class="n">3</div>
         <p>Используй их в ближайшем разговоре. В кассе, в чате, в комментарии — где угодно.</p>
       </div>
       <div class="step rv" style="--d:240ms">
-        <div class="n">4 <span class="e">➕</span></div>
+        <svg class="stepico" viewBox="0 0 64 64" aria-hidden="true">
+  <rect class="si-card" x="12" y="40" width="40" height="14" rx="4" fill="#7A1C9E"/>
+  <rect class="si-card si-card2" x="12" y="26" width="40" height="14" rx="4" fill="#B72A82"/>
+  <rect class="si-card si-card3" x="12" y="12" width="40" height="14" rx="4" fill="#E0328A"/>
+</svg>
+        <div class="n">4</div>
         <p>Через неделю добавь ещё три. Так тридцать восемь фраз укладываются за три месяца.</p>
       </div>
     </div>
@@ -755,7 +1078,7 @@ footer p{color:var(--muted);font-size:.85rem;line-height:1.6}
 </section>
 
 <!-- ══════════ СТАТЫ ══════════ -->
-<section>
+<section class="sec--violet">
   <div class="blob" style="width:60vw;height:60vw;background:#8420BE;opacity:.3;top:0;left:50%;translate:-50% 0"></div>
   <div class="wrap">
     <p class="eyebrow rv">Платформа Stellas</p>
@@ -773,7 +1096,7 @@ footer p{color:var(--muted);font-size:.85rem;line-height:1.6}
 </section>
 
 <!-- ══════════ ДО / ПОСЛЕ ══════════ -->
-<section>
+<section class="sec--cream">
   <div class="wrap">
     <p class="eyebrow rv">Типичный путь</p>
     <h2 class="st disp rv">До и <span class="gold">после</span></h2>
@@ -804,7 +1127,7 @@ footer p{color:var(--muted);font-size:.85rem;line-height:1.6}
 </section>
 
 <!-- ══════════ ТАРИФЫ ══════════ -->
-<section id="tariffs">
+<section id="tariffs" class="sec--grape">
   <div class="blob" style="width:70vw;height:70vw;background:#F952A2;opacity:.22;top:6%;right:-24%"></div>
   <div class="wrap">
     <div class="coin rvs" aria-hidden="true">
@@ -885,7 +1208,7 @@ footer p{color:var(--muted);font-size:.85rem;line-height:1.6}
 </section>
 
 <!-- ══════════ АВТОР ══════════ -->
-<section>
+<section class="sec--pink">
   <div class="wrap">
     <p class="eyebrow rv">Кто это собрал</p>
     <h2 class="st disp rv">Автор <span class="gold">платформы</span></h2>
@@ -1115,6 +1438,20 @@ $('#groups').addEventListener('click',e=>{
   stage.addEventListener('touchstart',down,{passive:true});
   stage.addEventListener('touchmove',move,{passive:true});
   addEventListener('touchend',up);
+})();
+
+/* ═════ ПАУЗА СЦЕНЫ ═════ */
+(function scenePause(){
+  const box=$('#sceneBox'),btn=$('#pauseBtn');
+  if(!box||!btn)return;
+  const wrap=box.closest('.scene-wrap');   /* пауза должна ловить и подписи фаз */
+  function toggle(){
+    const p=wrap.classList.toggle('paused');
+    btn.textContent=p?'▶ Продолжить':'⏸ Пауза';
+    btn.setAttribute('aria-pressed',String(p));
+  }
+  btn.addEventListener('click',e=>{e.stopPropagation();toggle();});
+  box.addEventListener('click',toggle);
 })();
 
 /* ═════ ПАРАЛЛАКС ФИГУР (курсор + прокрутка) ═════ */
