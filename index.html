@@ -358,6 +358,123 @@ footer p{color:var(--muted);font-size:.85rem;line-height:1.6}
 }
 #toast.on{opacity:1;translate:-50% 0}
 
+/* ═══════════════════════════════════════════════════════
+   3D + РИСОВАННЫЙ ВИЗУАЛ
+   ═══════════════════════════════════════════════════════ */
+
+/* ——— объёмный заголовок (слоистая тень как у плотного капса в рефе) ——— */
+.disp.d3{
+  text-shadow:
+    1px 1px 0 rgba(132,32,190,.9), 2px 2px 0 rgba(132,32,190,.75),
+    3px 3px 0 rgba(132,32,190,.55), 4px 4px 0 rgba(132,32,190,.35),
+    5px 5px 14px rgba(0,0,0,.6);
+}
+/* text-shadow закрасил бы прозрачный градиентный текст — здесь нужен filter */
+.disp.d3 .grad{
+  text-shadow:none;
+  filter:drop-shadow(2px 2px 0 rgba(78,15,118,.95)) drop-shadow(4px 5px 10px rgba(0,0,0,.55));
+}
+
+/* ——— 3D-кольцо карточек в герое ——— */
+.ring-stage{
+  perspective:1150px;perspective-origin:50% 45%;
+  height:clamp(146px,36vw,230px);margin:clamp(1rem,4vw,1.8rem) auto 0;
+  max-width:640px;touch-action:pan-y;cursor:grab;user-select:none
+}
+@media(max-height:760px){.hero-ig{display:none}}
+.ring-stage.grabbing{cursor:grabbing}
+.ring{position:relative;width:100%;height:100%;transform-style:preserve-3d;will-change:transform}
+.ring.auto{animation:ringspin 30s linear infinite}
+@keyframes ringspin{to{transform:rotateY(-360deg)}}
+.rcard{
+  position:absolute;top:50%;left:50%;
+  width:clamp(124px,33vw,196px);height:clamp(72px,19vw,104px);
+  margin:calc(clamp(72px,19vw,104px) / -2) 0 0 calc(clamp(124px,33vw,196px) / -2);
+  display:grid;place-content:center;text-align:center;gap:.2rem;padding:.5rem;
+  border-radius:16px;border:1px solid rgba(255,255,255,.28);
+  background:linear-gradient(150deg,rgba(249,82,162,.92),rgba(132,32,190,.9));
+  box-shadow:0 22px 50px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.35);
+  backface-visibility:hidden
+}
+.rcard b{font-family:'Oswald',sans-serif;font-weight:600;font-size:clamp(.92rem,3.7vw,1.12rem);letter-spacing:.01em;line-height:1.1}
+.rcard span{font-size:clamp(.62rem,2.6vw,.72rem);opacity:.82;line-height:1.2}
+.rcard:nth-child(even){background:linear-gradient(150deg,rgba(255,199,113,.95),rgba(232,163,63,.9));color:var(--gold-ink)}
+.rcard:nth-child(even) span{opacity:.72}
+.ring-hint{text-align:center;font-family:'Oswald',sans-serif;font-size:.64rem;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);margin-top:.5rem}
+
+/* ——— парящие 3D-фигуры фона ——— */
+.floaters{position:absolute;inset:0;z-index:0;pointer-events:none;perspective:900px;overflow:hidden}
+#hero{isolation:isolate}
+#hero>.wrap{position:relative;z-index:2}
+#hero .scroll-hint{z-index:2}
+.fl{position:absolute;transform-style:preserve-3d;opacity:.55}
+@media(min-width:900px){.fl{opacity:.72}}
+.fl svg{display:block;filter:drop-shadow(0 14px 30px rgba(0,0,0,.5))}
+.fl--a{animation:fla 17s ease-in-out infinite}
+.fl--b{animation:flb 21s ease-in-out infinite}
+.fl--c{animation:flc 25s ease-in-out infinite}
+@keyframes fla{0%,100%{transform:translate3d(0,0,0) rotate(-8deg)}50%{transform:translate3d(14px,-26px,60px) rotate(10deg)}}
+@keyframes flb{0%,100%{transform:translate3d(0,0,0) rotate(12deg)}50%{transform:translate3d(-20px,22px,-40px) rotate(-6deg)}}
+@keyframes flc{0%,100%{transform:translate3d(0,0,0) rotate(0)}50%{transform:translate3d(18px,18px,30px) rotate(16deg)}}
+
+/* ——— 3D-монета ——— */
+.coin{width:clamp(56px,14vw,78px);aspect-ratio:1;perspective:600px;margin-inline:auto}
+.coin-in{position:relative;width:100%;height:100%;transform-style:preserve-3d;animation:coinspin 6s linear infinite}
+@keyframes coinspin{to{transform:rotateY(360deg)}}
+.coin-f{
+  position:absolute;inset:0;border-radius:50%;display:grid;place-items:center;backface-visibility:hidden;
+  font-family:'Oswald',sans-serif;font-weight:700;font-size:1.5rem;color:var(--gold-ink);
+  background:radial-gradient(circle at 34% 30%,#FFE6B8,#FFC771 42%,#D18F2A);
+  box-shadow:inset 0 0 0 4px rgba(255,255,255,.35),0 14px 30px rgba(0,0,0,.5)
+}
+.coin-b{transform:rotateY(180deg);font-size:1.15rem}
+
+/* ——— рисованная лента-разделитель ——— */
+.ribbon{display:block;width:100%;height:clamp(46px,9vw,86px);position:relative;z-index:2;margin-block:-1px}
+.ribbon svg{display:block;width:100%;height:100%}
+.ribbon .rb-a{animation:rbdrift 14s ease-in-out infinite alternate}
+.ribbon .rb-b{animation:rbdrift 18s ease-in-out infinite alternate-reverse}
+@keyframes rbdrift{from{transform:translateX(-2.5%)}to{transform:translateX(2.5%)}}
+
+/* ——— нарисованные лица-облачка ——— */
+.face{width:clamp(84px,22vw,104px);height:auto;margin-bottom:.8rem;overflow:visible}
+.face .eye{transform-origin:center;animation:blink 5.5s infinite}
+.persona:nth-child(2) .face .eye{animation-delay:1.3s}
+.persona:nth-child(3) .face .eye{animation-delay:2.6s}
+.persona:nth-child(4) .face .eye{animation-delay:3.9s}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.08)}}
+.face .bub{transform-origin:50% 60%;animation:bob 6s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-6px) rotate(-2deg)}}
+
+/* ——— 3D-наклон карточек за курсором ——— */
+.tilt{transform-style:preserve-3d;will-change:transform}
+.tilt>*{transform:translateZ(18px)}
+
+/* ——— телефон в перспективе ——— */
+.phone{
+  transform:perspective(1300px) rotateY(-13deg) rotateX(5deg);
+  transition:transform .7s var(--ease);animation:phonefloat 7s ease-in-out infinite
+}
+.phone:hover{transform:perspective(1300px) rotateY(0) rotateX(0) scale(1.02);animation-play-state:paused}
+@keyframes phonefloat{0%,100%{translate:0 0}50%{translate:0 -14px}}
+
+/* ——— световое пятно за курсором (только десктоп) ——— */
+#spot{
+  position:fixed;width:520px;height:520px;border-radius:50%;pointer-events:none;z-index:1;opacity:0;
+  background:radial-gradient(circle,rgba(249,82,162,.16),transparent 62%);
+  filter:blur(20px);transition:opacity .5s;translate:-50% -50%
+}
+@media(hover:hover) and (min-width:900px){#spot{opacity:1}}
+
+/* ——— конфетти ——— */
+.confetti{position:fixed;width:9px;height:14px;pointer-events:none;z-index:140;border-radius:2px}
+
+@media(prefers-reduced-motion:reduce){
+  .ring.auto,.fl--a,.fl--b,.fl--c,.coin-in,.rb-a,.rb-b,.face .eye,.face .bub,.phone{animation:none!important}
+  .phone{transform:none}
+  #spot{display:none}
+}
+
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:8px}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
@@ -380,6 +497,22 @@ footer p{color:var(--muted);font-size:.85rem;line-height:1.6}
   <div class="blob" style="width:70vw;height:70vw;background:#F952A2;opacity:.28;top:-18%;left:-14%"></div>
   <div class="blob" style="width:60vw;height:60vw;background:#8420BE;opacity:.4;bottom:-16%;right:-12%"></div>
 
+  <!-- парящие фигуры: нарисованы вручную, без картинок -->
+  <div class="floaters" aria-hidden="true">
+    <div class="fl fl--a parx" data-sp="18" style="top:16%;left:6%">
+      <svg width="62" height="62" viewBox="0 0 62 62"><defs><linearGradient id="cube1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF7BBB"/><stop offset="1" stop-color="#8420BE"/></linearGradient></defs><path d="M31 3 58 17v28L31 59 4 45V17Z" fill="url(#cube1)" opacity=".9"/><path d="M31 3 58 17 31 31 4 17Z" fill="#FF9ACD" opacity=".85"/><path d="M31 31v28L4 45V17Z" fill="#5C1486" opacity=".55"/></svg>
+    </div>
+    <div class="fl fl--b parx" data-sp="-26" style="top:24%;right:8%">
+      <svg width="54" height="54" viewBox="0 0 54 54"><defs><radialGradient id="sph1" cx=".33" cy=".28"><stop offset="0" stop-color="#FFE6B8"/><stop offset=".55" stop-color="#FFC771"/><stop offset="1" stop-color="#C9821F"/></radialGradient></defs><circle cx="27" cy="27" r="24" fill="url(#sph1)"/><ellipse cx="19" cy="18" rx="7" ry="5" fill="#fff" opacity=".55"/></svg>
+    </div>
+    <div class="fl fl--c parx" data-sp="22" style="bottom:20%;left:12%">
+      <svg width="46" height="46" viewBox="0 0 46 46"><defs><linearGradient id="pyr1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFC771"/><stop offset="1" stop-color="#F952A2"/></linearGradient></defs><path d="M23 2 44 40H2Z" fill="url(#pyr1)" opacity=".92"/><path d="M23 2v38H2Z" fill="#000" opacity=".22"/></svg>
+    </div>
+    <div class="fl fl--a parx" data-sp="-16" style="bottom:16%;right:14%">
+      <svg width="58" height="58" viewBox="0 0 58 58"><defs><linearGradient id="tor1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A93AE6"/><stop offset="1" stop-color="#F952A2"/></linearGradient></defs><circle cx="29" cy="29" r="21" fill="none" stroke="url(#tor1)" stroke-width="10"/><circle cx="29" cy="29" r="21" fill="none" stroke="#fff" stroke-width="2" opacity=".35"/></svg>
+    </div>
+  </div>
+
   <div class="wrap">
     <div class="hero-facts">
       <div><small>Уровень</small><b>A1 — B2</b></div>
@@ -387,12 +520,18 @@ footer p{color:var(--muted);font-size:.85rem;line-height:1.6}
       <div><small>Чтение</small><b>12 минут</b></div>
     </div>
 
-    <h1 class="disp">
+    <h1 class="disp d3">
       <span class="ln"><span>JA,</span></span>
       <span class="ln"><span class="grad">GENAU!</span></span>
     </h1>
 
     <p class="hero-sub fade">Как соглашаться по-немецки, когда «Ja-ja» и «Okay» уже стыдно</p>
+
+    <!-- 3D-кольцо фраз: крутится само, можно схватить и провернуть -->
+    <div class="ring-stage fade" id="stage" role="group" aria-label="Карусель фраз согласия">
+      <div class="ring auto" id="ring"></div>
+    </div>
+    <p class="ring-hint fade">Потяни, чтобы провернуть</p>
 
     <div class="btn-row hero-cta fade">
       <a class="btn" href="#phrases">Смотреть фразы</a>
@@ -415,28 +554,66 @@ footer p{color:var(--muted);font-size:.85rem;line-height:1.6}
 
     <div class="personas">
       <div class="persona rv" style="--d:0ms">
-        <div class="emo">🙂</div>
+        <svg class="face" viewBox="0 0 124 128" aria-hidden="true">
+          <defs><linearGradient id="fa1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF7BBB"/><stop offset="1" stop-color="#8420BE"/></linearGradient></defs>
+          <g class="bub">
+            <path d="M22 8h80a18 18 0 0 1 18 18v46a18 18 0 0 1-18 18H62l-26 22 5-22H22A18 18 0 0 1 4 72V26A18 18 0 0 1 22 8Z" fill="url(#fa1)"/>
+            <g fill="#fff"><circle class="eye" cx="46" cy="40" r="6.5"/><circle class="eye" cx="80" cy="40" r="6.5"/></g>
+            <path d="M45 61h34" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none"/>
+            <text x="62" y="81" text-anchor="middle" fill="#fff" opacity=".85" font-family="Oswald,sans-serif" font-size="15" letter-spacing="1">ja… ja…</text>
+          </g>
+        </svg>
         <h3>Ты киваешь и говоришь «Ja, ja» на любую фразу собеседника</h3>
         <div class="res">В результате:</div>
         <p>Заменишь одно универсальное «ja» на пять точных реакций — от нейтрального Genau до сильного Völlig einverstanden.</p>
         <a class="btn--ghost btn" href="#phrases">Это про меня</a>
       </div>
       <div class="persona rv" style="--d:80ms">
-        <div class="emo">😐</div>
+        <svg class="face" viewBox="0 0 124 128" aria-hidden="true">
+          <defs><linearGradient id="fa2" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC771"/><stop offset="1" stop-color="#F952A2"/></linearGradient></defs>
+          <g class="bub">
+            <path d="M22 8h80a18 18 0 0 1 18 18v46a18 18 0 0 1-18 18H62l-26 22 5-22H22A18 18 0 0 1 4 72V26A18 18 0 0 1 22 8Z" fill="url(#fa2)"/>
+            <g stroke="#3A2600" stroke-width="5" stroke-linecap="round" fill="none">
+              <path class="eye" d="M39 40h14"/><path class="eye" d="M73 40h14"/>
+              <path d="M46 62q16 -7 32 0"/>
+            </g>
+            <text x="62" y="81" text-anchor="middle" fill="#3A2600" opacity=".8" font-family="Oswald,sans-serif" font-size="15" letter-spacing="1">okay…</text>
+          </g>
+        </svg>
         <h3>Ты хочешь поддержать разговор, но не знаешь чем, кроме «Okay»</h3>
         <div class="res">В результате:</div>
         <p>Получишь набор фраз, которые двигают диалог дальше: Das klingt überzeugend, Ja, das sehe ich auch so.</p>
         <a class="btn--ghost btn" href="#phrases">Это про меня</a>
       </div>
       <div class="persona rv" style="--d:160ms">
-        <div class="emo">😰</div>
+        <svg class="face" viewBox="0 0 124 128" aria-hidden="true">
+          <defs><linearGradient id="fa3" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#A93AE6"/><stop offset="1" stop-color="#4E0F76"/></linearGradient></defs>
+          <g class="bub">
+            <path d="M22 8h80a18 18 0 0 1 18 18v46a18 18 0 0 1-18 18H62l-26 22 5-22H22A18 18 0 0 1 4 72V26A18 18 0 0 1 22 8Z" fill="url(#fa3)"/>
+            <g fill="#fff"><ellipse class="eye" cx="46" cy="39" rx="7.5" ry="8.5"/><ellipse class="eye" cx="80" cy="39" rx="7.5" ry="8.5"/></g>
+            <g fill="#4E0F76"><circle cx="46" cy="41" r="3.4"/><circle cx="80" cy="41" r="3.4"/></g>
+            <path d="M45 63q6 -7 11 0t11 0 11 0" stroke="#fff" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+            <text x="62" y="81" text-anchor="middle" fill="#fff" opacity=".85" font-family="Oswald,sans-serif" font-size="15" letter-spacing="1">Termin?!</text>
+          </g>
+        </svg>
         <h3>Тебе нужно согласовать что-то в Amt, с врачом или на работе</h3>
         <div class="res">В результате:</div>
         <p>Выучишь Abgemacht, Ich bin einverstanden и конструкции с Zustimmung — язык договорённостей и документов.</p>
         <a class="btn--ghost btn" href="#zustimmung">Это про меня</a>
       </div>
       <div class="persona rv" style="--d:240ms">
-        <div class="emo">🤓</div>
+        <svg class="face" viewBox="0 0 124 128" aria-hidden="true">
+          <defs><linearGradient id="fa4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F952A2"/><stop offset="1" stop-color="#FFC771"/></linearGradient></defs>
+          <g class="bub">
+            <path d="M22 8h80a18 18 0 0 1 18 18v46a18 18 0 0 1-18 18H62l-26 22 5-22H22A18 18 0 0 1 4 72V26A18 18 0 0 1 22 8Z" fill="url(#fa4)"/>
+            <g fill="none" stroke="#3A2600" stroke-width="4">
+              <circle cx="45" cy="39" r="11"/><circle cx="81" cy="39" r="11"/><path d="M56 39h14"/>
+            </g>
+            <g fill="#3A2600"><circle class="eye" cx="45" cy="39" r="4"/><circle class="eye" cx="81" cy="39" r="4"/></g>
+            <path d="M48 62q14 9 28 0" stroke="#3A2600" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+            <text x="62" y="81" text-anchor="middle" fill="#3A2600" opacity=".8" font-family="Oswald,sans-serif" font-size="14" letter-spacing="1">A1 forever</text>
+          </g>
+        </svg>
         <h3>Ты учишь язык давно, но говоришь всё теми же десятью словами</h3>
         <div class="res">В результате:</div>
         <p>Расширишь активный словарь на 38 готовых единиц и перестанешь звучать как учебник A1.</p>
@@ -485,6 +662,22 @@ footer p{color:var(--muted);font-size:.85rem;line-height:1.6}
 </section>
 
 <div class="mq"><div class="mq-t" id="mq2" style="animation-duration:40s;animation-direction:reverse"></div></div>
+
+<!-- рисованная лента -->
+<div class="ribbon" aria-hidden="true">
+  <svg viewBox="0 0 1200 90" preserveAspectRatio="none">
+    <defs>
+      <linearGradient id="rib1" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#4E0F76"/><stop offset=".45" stop-color="#F952A2"/><stop offset="1" stop-color="#FFC771"/>
+      </linearGradient>
+      <linearGradient id="rib2" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#8420BE"/><stop offset=".6" stop-color="#C42B78"/><stop offset="1" stop-color="#E8A33F"/>
+      </linearGradient>
+    </defs>
+    <path class="rb-b" d="M-60 58C140 14 330 92 540 54S940 8 1260 52v26C940 34 740 112 540 74S140 40 -60 84Z" fill="url(#rib2)" opacity=".55"/>
+    <path class="rb-a" d="M-60 44C160 4 340 78 560 40S960 -2 1260 38v22C960 20 760 96 560 58S160 26 -60 66Z" fill="url(#rib1)"/>
+  </svg>
+</div>
 
 <!-- ══════════ ДИАЛОГ ══════════ -->
 <section>
@@ -614,8 +807,14 @@ footer p{color:var(--muted);font-size:.85rem;line-height:1.6}
 <section id="tariffs">
   <div class="blob" style="width:70vw;height:70vw;background:#F952A2;opacity:.22;top:6%;right:-24%"></div>
   <div class="wrap">
-    <p class="eyebrow rv">Выбери доступ</p>
-    <h2 class="st disp rv">Тарифы</h2>
+    <div class="coin rvs" aria-hidden="true">
+      <div class="coin-in">
+        <div class="coin-f">€</div>
+        <div class="coin-f coin-b">1×</div>
+      </div>
+    </div>
+    <p class="eyebrow rv" style="margin-top:1rem">Выбери доступ</p>
+    <h2 class="st disp d3 rv">Тарифы</h2>
 
     <div class="tariffs">
       <div class="tf rv" style="--d:0ms">
@@ -861,6 +1060,118 @@ $('#groups').addEventListener('click',e=>{
   }
 });
 
+/* ═════ 3D-КОЛЬЦО ФРАЗ ═════ */
+(function ring3d(){
+  const stage=$('#stage'),ring=$('#ring');
+  if(!stage||!ring)return;
+  const CARDS=[
+    ['Genau!','Именно'],['Abgemacht!','Договорились'],['Das stimmt.','Верно'],
+    ['Gute Idee!','Хорошая идея'],['Ohne Zweifel.','Без сомнения'],['Sicher!','Конечно'],
+    ['Ich stimme dir zu.','Согласен с тобой'],['Natürlich!','Разумеется']
+  ];
+  const n=CARDS.length,step=360/n;
+  /* радиус подбираем так, чтобы кольцо влезало в экран и карточки не наезжали */
+  const radius=()=>{
+    const vw=document.documentElement.clientWidth;
+    return Math.round(Math.max(158,Math.min(vw*0.47,272)));
+  };
+  ring.innerHTML=CARDS.map(([de,ru],i)=>
+    '<div class="rcard" style="transform:rotateY('+(i*step)+'deg) translateZ(RADpx)">'
+    +'<b>'+esc(de)+'</b><span>'+esc(ru)+'</span></div>').join('');
+  function layout(){
+    const r=radius();
+    $$('.rcard',ring).forEach((c,i)=>{c.style.transform='rotateY('+(i*step)+'deg) translateZ('+r+'px)';});
+  }
+  layout();
+  addEventListener('resize',layout,{passive:true});
+
+  if(RM)return;
+  /* перетаскивание */
+  let dragging=false,startX=0,startAngle=0,angle=0,vel=0,last=0,raf=null;
+  const apply=()=>{ring.style.transform='rotateY('+angle+'deg)';};
+  function down(e){
+    dragging=true;stage.classList.add('grabbing');ring.classList.remove('auto');
+    const m=getComputedStyle(ring).transform;
+    if(m&&m!=='none'){const v=m.match(/matrix3d\(([^)]+)\)/);if(!v){const v2=m.match(/matrix\(([^)]+)\)/);if(v2){const p=v2[1].split(',').map(Number);angle=Math.atan2(p[1],p[0])*180/Math.PI;}}}
+    startX=(e.touches?e.touches[0].clientX:e.clientX);startAngle=angle;vel=0;last=startX;
+    cancelAnimationFrame(raf);
+  }
+  function move(e){
+    if(!dragging)return;
+    const x=(e.touches?e.touches[0].clientX:e.clientX);
+    angle=startAngle+(x-startX)*0.42;vel=(x-last)*0.42;last=x;apply();
+  }
+  function up(){
+    if(!dragging)return;
+    dragging=false;stage.classList.remove('grabbing');
+    (function glide(){ // инерция, затем возврат к автовращению
+      vel*=0.94;angle+=vel;apply();
+      if(Math.abs(vel)>0.04)raf=requestAnimationFrame(glide);
+      else{ring.style.transform='';ring.classList.add('auto');}
+    })();
+  }
+  stage.addEventListener('mousedown',down);
+  addEventListener('mousemove',move);addEventListener('mouseup',up);
+  stage.addEventListener('touchstart',down,{passive:true});
+  stage.addEventListener('touchmove',move,{passive:true});
+  addEventListener('touchend',up);
+})();
+
+/* ═════ ПАРАЛЛАКС ФИГУР (курсор + прокрутка) ═════ */
+(function parallax(){
+  const els=$$('.parx');if(!els.length||RM)return;
+  let mx=0,my=0;
+  addEventListener('pointermove',e=>{
+    mx=(e.clientX/innerWidth-.5);my=(e.clientY/innerHeight-.5);
+    els.forEach(el=>{
+      const s=+el.dataset.sp||10;
+      el.style.translate=(mx*s)+'px '+(my*s*.7)+'px';
+    });
+  },{passive:true});
+})();
+
+/* ═════ 3D-НАКЛОН КАРТОЧЕК ЗА КУРСОРОМ ═════ */
+(function tilt(){
+  if(RM||!matchMedia('(hover:hover) and (min-width:900px)').matches)return;
+  function bind(el,max){
+    el.classList.add('tilt');
+    el.addEventListener('pointermove',e=>{
+      const r=el.getBoundingClientRect();
+      const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+      el.style.transform='perspective(760px) rotateX('+(-y*max)+'deg) rotateY('+(x*max*1.2)+'deg) translateY(-6px)';
+    });
+    el.addEventListener('pointerleave',()=>{el.style.transform='';});
+  }
+  $$('.pc').forEach(el=>bind(el,7));
+  $$('.tf').forEach(el=>bind(el,5));
+  new MutationObserver(()=>{$$('.pc:not(.tilt)').forEach(el=>bind(el,7));}).observe($('#groups'),{childList:true,subtree:true});
+})();
+
+/* ═════ СВЕТОВОЕ ПЯТНО ЗА КУРСОРОМ ═════ */
+(function spotlight(){
+  if(RM||!matchMedia('(hover:hover) and (min-width:900px)').matches)return;
+  const d=document.createElement('div');d.id='spot';document.body.appendChild(d);
+  addEventListener('pointermove',e=>{d.style.left=e.clientX+'px';d.style.top=e.clientY+'px';},{passive:true});
+})();
+
+/* ═════ КОНФЕТТИ ═════ */
+const COLORS=['#F952A2','#FFC771','#8420BE','#FF7BBB','#A93AE6'];
+function burst(x,y){
+  if(RM)return;
+  for(let i=0;i<26;i++){
+    const p=document.createElement('i');
+    p.className='confetti';
+    p.style.left=x+'px';p.style.top=y+'px';
+    p.style.background=COLORS[i%COLORS.length];
+    document.body.appendChild(p);
+    const ang=(Math.PI*2*i)/26+(i%3)*0.2, dist=90+(i%7)*26;
+    p.animate([
+      {transform:'translate(-50%,-50%) rotate(0deg)',opacity:1},
+      {transform:'translate(calc(-50% + '+Math.cos(ang)*dist+'px), calc(-50% + '+(Math.sin(ang)*dist+120)+'px)) rotate('+(360+i*40)+'deg)',opacity:0}
+    ],{duration:1100+(i%5)*140,easing:'cubic-bezier(.2,.7,.3,1)'}).onfinish=()=>p.remove();
+  }
+}
+
 /* 8. тренажёр */
 const QS=[
  {ru:'Собеседник назвал точное время встречи. Подтверди, что всё верно.',a:'Genau!',w:['Vielleicht.','Ich glaube nicht.']},
@@ -899,7 +1210,10 @@ const QS=[
     const b=e.target.closest('.q-opts button');if(!b||lock)return;
     lock=true;
     const q=QS[i];
-    if(b.dataset.o===q.a){b.classList.add('ok');score++;$('#qHint').textContent='Верно';}
+    if(b.dataset.o===q.a){
+      b.classList.add('ok');score++;$('#qHint').textContent='Верно';
+      const r=b.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2);
+    }
     else{b.classList.add('no');$$('.q-opts button',stage).forEach(x=>{if(x.dataset.o===q.a)x.classList.add('ok');});
          $('#qHint').textContent='Правильно: '+q.a;}
     setTimeout(()=>{i++;i>=QS.length?finish():render();},1300);
